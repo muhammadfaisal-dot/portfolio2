@@ -1,10 +1,141 @@
 /*
   Low-DPI laptop screens (non-Retina): 1080p, 1366x768, 1440x900, etc.
   JS adds class "non-retina" to <html> when devicePixelRatio <= 1.5.
+  Mac Retina (dpr >= 2) never gets these rules.
 
-  No zoom — the page renders at 100% scale, exactly the same layout as on Mac/Retina.
-  Same styles from index.css and responsive-tablet.css apply; nothing is shrunk or
-  counter-scaled, so the view is not disturbed and matches the Mac screen.
+  CSS zoom scales the page uniformly so it looks like Retina but fits
+  on lower-DPI screens. We counter-scale specific sections (header,
+  fixed canvases, bot) so they don't break.
 */
 
-/* No overrides: layout is identical on non-retina and Retina. */
+/* Base zoom for low-DPI — applies to .non-retina (JS) or @media fallback */
+html.non-retina {
+  zoom: 0.75 !important;
+}
+
+/*
+  Fallback when JS has not run (e.g. cached HTML, no JS): use resolution media query.
+  Only applies when .non-retina is NOT on <html>, so we don't double-apply when JS runs.
+*/
+@media (max-resolution: 1.5dppx) and (min-width: 1024px) {
+  html:not(.non-retina) {
+    zoom: 0.75 !important;
+  }
+  html:not(.non-retina) header { zoom: 1.3333 !important; }
+  html:not(.non-retina) .hero-text-main { padding-left: 60vw !important; }
+  html:not(.non-retina) .qoute-text { margin-top: 12% !important; }
+  html:not(.non-retina) .about-casefile-wrapper { zoom: 1.3333 !important; }
+  html:not(.non-retina) .about-innovation-narrative {
+    padding-left: 12vw !important;
+    padding-right: 12vw !important;
+  }
+  html:not(.non-retina) #innovator-bot,
+  html:not(.non-retina) .chotu-bot-wrap { zoom: 1.3333 !important; }
+  html:not(.non-retina) #pills-section .pills-canvas-container { zoom: 1.1 !important; max-width: min(90vw, 880px) !important; height: 340px !important; }
+}
+
+/* ---- Navbar ----
+   Counter-scale so header stays 100% (same as project pages). */
+html.non-retina header {
+  zoom: 1.3333 !important;
+}
+
+/* ---- Homepage Hero ----
+   Push text right so it doesn’t sit close to the hero image (non-retina). */
+html.non-retina .hero-text-main {
+  padding-left: 60vw !important;
+}
+
+/* Narrow viewports (1366x768 etc.) — still keep clear gap from image */
+@media (max-width: 1400px) {
+  html.non-retina .hero-text-main {
+    padding-left: 58vw !important;
+  }
+}
+
+/* Wide (1920+) — comfortable gap */
+@media (min-width: 1800px) {
+  html.non-retina .hero-text-main {
+    padding-left: 60vw !important;
+  }
+}
+
+/* Quote block — visible on shorter viewports */
+html.non-retina .qoute-text {
+  margin-top: 12% !important;
+}
+
+/* ---- Innovator bot ----
+   Counter-scale so bot and "Hover Me!" stay same visual size. */
+html.non-retina #innovator-bot,
+html.non-retina .chotu-bot-wrap {
+  zoom: 1.3333 !important;
+}
+
+/* ---- Featured Projects ----
+   Counter-scale so section doesn’t look cramped; matches Retina layout. */
+/* Featured Projects: no counter-scale on non-retina to reduce zoomed look */
+
+/* Innovation section: no counter-scale on non-retina */
+
+/* ---- Skills Pills — "Strategy is Messy" box: smaller on non-retina ---- */
+html.non-retina #pills-section .pills-canvas-container {
+  zoom: 1.1 !important;
+  max-width: min(90vw, 880px) !important;
+  height: 340px !important;
+}
+html.non-retina #pills-section .pills-canvas-container h1 {
+  font-size: 1.5rem !important;
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+}
+html.non-retina #pills-section .pills-canvas-container p {
+  font-size: 0.8rem !important;
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---- Casefile Page ----
+   Fixed canvases must match viewport; counter-scale wrapper. */
+html.non-retina .about-casefile-wrapper {
+  zoom: 1.3333 !important;
+}
+
+/* Casefile innovation text */
+html.non-retina .about-innovation-narrative {
+  padding-left: 12vw !important;
+  padding-right: 12vw !important;
+}
+
+/* ---- Resume page hero ----
+   Prevent overflow / misalign on non-retina. */
+html.non-retina #resume-hero .resume-hero-intro {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+/* ---- Card deck ----
+   No counter-scale to avoid zoomed look on non-retina. */
+/* (removed zoom 1.3333) */
+
+/* ---- Footer ----
+   Slight spacing so it doesn’t sit too tight. */
+html.non-retina footer {
+  padding-top: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+}
+
+/* ---- Contact (Let's Talk) page: constrain width on non-retina ---- */
+html.non-retina #contact-page {
+  max-width: 48rem !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+html.non-retina #contact-page h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem) !important;
+}
+html.non-retina #contact-page .text-3xl {
+  font-size: 1.5rem !important;
+}
