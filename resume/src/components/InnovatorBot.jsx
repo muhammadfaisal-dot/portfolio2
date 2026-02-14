@@ -1,5 +1,6 @@
 import { useRef, useEffect, useCallback, useState } from 'react'
 import { ideas } from '../data/ideas'
+import { assetUrl } from '../lib/assetPath.js'
 
 let audioCtx = null
 
@@ -217,7 +218,7 @@ export default function InnovatorBot() {
       <div ref={botRef} className="chotu-bot" id="chotuBot">
         <img
           className="chotu-orb-img"
-          src="/assets/img/orb_no_eyes_transparent_4096_v2.png"
+          src={assetUrl('assets/img/orb_no_eyes_transparent_4096_v2.png')}
           alt="Chotu"
         />
         <div className="chotu-inner-vignette" />

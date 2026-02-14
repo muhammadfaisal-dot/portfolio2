@@ -1,7 +1,9 @@
+import { assetUrl } from '../lib/assetPath.js'
+
 export const PROJECTS = [
   {
     id: 'housing',
-    image: '/assets/img/work-1.png',
+    image: assetUrl('assets/img/work-1.png'),
     title: 'Housing Program\nTransformation',
     link: '/housing.html',
     featured: true,
@@ -9,7 +11,7 @@ export const PROJECTS = [
   },
   {
     id: 'go-green',
-    image: '/assets/img/work-3.png',
+    image: assetUrl('assets/img/work-3.png'),
     title: 'Go-Green Sustainability\nProgram',
     link: '/go-green.html',
     featured: false,
@@ -17,7 +19,7 @@ export const PROJECTS = [
   },
   {
     id: 'banking',
-    image: '/assets/img/work-2.png',
+    image: assetUrl('assets/img/work-2.png'),
     title: 'Banking Digitalization\nProject',
     link: '/banking.html',
     featured: false,
@@ -25,14 +27,14 @@ export const PROJECTS = [
   },
   {
     id: 'coming-1',
-    image: '/assets/img/under-construction.png',
+    image: assetUrl('assets/img/under-construction.png'),
     featured: false,
     height: 'h-[380px]',
     empty: true,
   },
   {
     id: 'coming-2',
-    image: '/assets/img/under-construction.png',
+    image: assetUrl('assets/img/under-construction.png'),
     featured: false,
     height: 'h-[380px]',
     empty: true,

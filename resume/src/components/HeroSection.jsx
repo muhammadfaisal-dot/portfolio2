@@ -1,5 +1,6 @@
 import { useRef, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { assetUrl } from '../lib/assetPath.js'
 
 const TYPING_TEXTS = [
   "<span style='font-weight:700 !important'>Chaos into <span style='color:#0092FD;text-shadow:0 0 15px rgba(0,136,255,0.4);font-weight:700'>Clarity</span>.</span>",
@@ -190,7 +191,7 @@ export default function HeroSection() {
       <canvas ref={canvasRef} id="galaxy" className="absolute top-0 left-0 w-full h-screen -z-10" />
       <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none pr-52 min-h-screen overflow-visible">
         <img
-          src="/assets/img/hero-bg.png"
+          src={assetUrl('assets/img/hero-bg.png')}
           className="hero-bg-icon h-full min-h-screen w-auto max-w-full object-contain object-center -translate-y-16 md:-translate-y-28 scale-95 origin-center -translate-x-40 md:-translate-x-32 min-[1920px]:scale-90 min-[1920px]:-translate-x-[20rem] min-[1920px]:min-h-[110vh] min-[2560px]:min-h-[120vh]"
           alt=""
         />
@@ -198,7 +199,7 @@ export default function HeroSection() {
       </div>
       <div className="absolute z-20 flex justify-center items-end pointer-events-none mr-20 hero-faisal-img">
         <div className="relative">
-          <img src="/assets/img/faisal-hero.png" className="h-[65vh] min-[900px]:h-[70vh] min-[1080px]:h-[78vh] object-contain" alt="Faisal" />
+          <img src={assetUrl('assets/img/faisal-hero.png')} className="h-[65vh] min-[900px]:h-[70vh] min-[1080px]:h-[78vh] object-contain" alt="Faisal" />
           <div
             className="absolute inset-0 hero-faisal-black-overlay"
             aria-hidden
@@ -230,7 +231,7 @@ export default function HeroSection() {
         </div>
         <div className="flex flex-col qoute-text -translate-y-3">
           <div className="flex items-start gap-3">
-            <img src="/assets/img/quote-icon.png" alt="" className="w-14 h-14 2xl:w-16 2xl:h-16 shrink-0 -mt-7 2xl:-mt-8 object-contain self-start" />
+            <img src={assetUrl('assets/img/quote-icon.png')} alt="" className="w-14 h-14 2xl:w-16 2xl:h-16 shrink-0 -mt-7 2xl:-mt-8 object-contain self-start" />
             <div className="min-w-[280px] max-w-[90%]">
               <p className="text-white leading-snug pb-2 border-b-2 border-gray-800 quote-text-fluid">
                 <span className="block"><span className="font-bold text-white tracking-tight">Innovation</span> is something</span>

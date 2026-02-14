@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Footer from './Footer'
+import { assetUrl } from '../lib/assetPath.js'
 
 const ROLES = [
   'Innovation Consultant / Innovation Strategy',
@@ -75,7 +76,7 @@ export default function ContactPage() {
         </div>
 
         <div className="flex items-center gap-4 border-b border-gray-800 pb-3 mb-6 min-w-[350px]">
-          <img src="/assets/img/outlook.svg?v=2" className="w-6 h-6 opacity-80" alt="Outlook" />
+          <img src={assetUrl('assets/img/outlook.svg?v=2')} className="w-6 h-6 opacity-80" alt="Outlook" />
           <a
             href="mailto:mfaisal0@hotmail.com"
             className="text-3xl font-light tracking-tight hover:text-[#0092FD] transition-colors pl-2"
@@ -85,14 +86,14 @@ export default function ContactPage() {
         </div>
 
         <div className="flex items-center gap-4 border-b border-gray-800 pb-3 mb-6">
-          <img src="/assets/img/call-icon.svg" className="w-6 h-6 opacity-80" alt="Phone" />
+          <img src={assetUrl('assets/img/call-icon.svg')} className="w-6 h-6 opacity-80" alt="Phone" />
           <a href="tel:+966552512749" className="text-3xl font-light pl-2 hover:text-[#0092FD] transition-colors">
             +966 55 251 2749
           </a>
         </div>
 
         <div className="flex items-center gap-4 border-b border-gray-800 pb-3 min-w-[350px]">
-          <img src="/assets/img/linkedin.svg" className="w-6 h-6 opacity-80" alt="LinkedIn" />
+          <img src={assetUrl('assets/img/linkedin.svg')} className="w-6 h-6 opacity-80" alt="LinkedIn" />
           <a
             href="https://www.linkedin.com/in/muh-faisal"
             target="_blank"

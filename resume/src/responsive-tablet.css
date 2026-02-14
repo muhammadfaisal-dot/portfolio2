@@ -81,7 +81,7 @@
     padding-left: 2rem !important;
     padding-right: 2rem !important;
     height: auto !important;
-    min-height: 90vh;
+    min-height: 0;
   }
   #featured-projects .featured-projects-header h2 {
     font-size: 1.5rem !important;

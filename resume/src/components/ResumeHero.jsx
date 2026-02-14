@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { assetUrl } from '../lib/assetPath.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,7 +65,7 @@ export default function ResumeHero() {
           <div className="pop-out-card">
             <div className="card-inner1">
               <img
-                src="/assets/img/faisal-about.png"
+                src={assetUrl('assets/img/faisal-about.png')}
                 alt="M Faisal"
                 className="faisal-image"
               />
@@ -79,7 +80,7 @@ export default function ResumeHero() {
                       CONTACT ME
                     </button>
                   </Link>
-                  <a href="/assets/pdf/Faisal Profile.pdf" download="Faisal Profile.pdf">
+                  <a href={assetUrl('assets/pdf/Faisal Profile.pdf')} download="Faisal Profile.pdf">
                     <button className="primary-cta-btn bg-white text-[#0092FD] px-4 py-3 text-[12px] font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:shadow-[0_0_18px_4px_rgba(0,146,253,0.55)] active:scale-95">
                       ↓ DOWNLOAD CV
                     </button>
@@ -103,10 +104,10 @@ export default function ResumeHero() {
           </p>
           <div className="resume-hero-logos flex flex-wrap justify-center md:justify-start items-center gap-8 pt-8">
             <div className="resume-logo-item w-24 h-24 md:w-32 md:h-32 rounded-full bg-slate-800/20 backdrop-blur-sm flex items-center justify-center p-2">
-              <img src="/assets/img/cspo-logo.png" alt="CSPO" className="w-full h-full object-contain" />
+              <img src={assetUrl('assets/img/cspo-logo.png')} alt="CSPO" className="w-full h-full object-contain" />
             </div>
             <div className="resume-logo-item w-24 h-24 md:w-32 md:h-32 rounded-full bg-slate-800/20 backdrop-blur-sm flex items-center justify-center p-2">
-              <img src="/assets/img/ibm-logo.png" alt="IBM" className="w-full h-full object-contain" />
+              <img src={assetUrl('assets/img/ibm-logo.png')} alt="IBM" className="w-full h-full object-contain" />
             </div>
           </div>
         </div>

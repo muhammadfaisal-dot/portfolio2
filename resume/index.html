@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <script>
+      // Base URL for subdirectory deploys (Vite replaces %BASE_URL% at build time)
+      window.__BASE__ = '%BASE_URL%';
       // Redirect legacy hash URLs (e.g., #/about -> /about) before React loads
       (function() {
         var hash = window.location.hash;
         if (hash && hash.indexOf('#/') === 0) {
           var path = hash.substring(1);
-          window.location.replace(window.location.origin + path);
+          var base = (window.__BASE__ && window.__BASE__ !== '/') ? window.__BASE__.replace(/\/$/, '') : '';
+          window.location.replace(window.location.origin + base + path);
         }
       })();
       // Detect non-Retina screens and add scaling class
@@ -21,7 +24,7 @@
         }
       })();
     </script>
-    <link rel="shortcut icon" href="/assets/img/faisal-logo.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="%BASE_URL%assets/img/faisal-logo.png" type="image/x-icon" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio - Faisal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">

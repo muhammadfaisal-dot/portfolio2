@@ -1,3 +1,5 @@
+import { assetUrl } from '../lib/assetPath.js'
+
 export const JOURNEY_STEPS = [
   {
     date: "Feb 2025 -\nPresent",
@@ -76,11 +78,11 @@ export const ORBIT_SKILLS = [
   { src: "https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg", r: 200, b: -0.3 },
   { src: "https://www.vectorlogo.zone/logos/google_analytics/google_analytics-icon.svg", r: 240, b: 0.6 },
   { src: "https://www.vectorlogo.zone/logos/hubspot/hubspot-icon.svg", r: 220, b: -0.5 },
-  { src: "/assets/img/power.png", r: 230, b: 0.4 },
-  { src: "/assets/img/excel.png", r: 250, b: 0.8 },
+  { src: assetUrl("assets/img/power.png"), r: 230, b: 0.4 },
+  { src: assetUrl("assets/img/excel.png"), r: 250, b: 0.8 },
   { src: "https://www.vectorlogo.zone/logos/trello/trello-icon.svg", r: 215, b: -0.6 },
   { src: "https://www.vectorlogo.zone/logos/atlassian_jira/atlassian_jira-icon.svg", r: 235, b: 0.3 },
   { src: "https://www.vectorlogo.zone/logos/wordpress/wordpress-icon.svg", r: 225, b: -0.4 },
-  { src: "/assets/img/miro.svg", r: 235, b: 0.5 },
+  { src: assetUrl("assets/img/miro.svg"), r: 235, b: 0.5 },
   { src: "https://www.vectorlogo.zone/logos/canva/canva-icon.svg", r: 205, b: -0.2 },
 ]

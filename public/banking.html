@@ -231,6 +231,25 @@
       51%, 100% { opacity: 0; }
     }
 
+    /* Hover Me! – same position and opacity as main app (index.css) */
+    .hover-me-text {
+      position: absolute;
+      bottom: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      -webkit-font-smoothing: antialiased;
+      animation: pulse-hover 2s ease-in-out infinite;
+    }
+    @keyframes pulse-hover {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
     /* 4K screen responsive (2560px+) */
     @media (min-width: 2560px) {
       .banking-4k .max-w-5xl, .banking-4k .max-w-7xl, .banking-4k .max-w-6xl,

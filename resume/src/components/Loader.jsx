@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { assetUrl } from '../lib/assetPath.js'
 
 export default function Loader({ onComplete }) {
   const [progress, setProgress] = useState(0)
@@ -37,7 +38,7 @@ export default function Loader({ onComplete }) {
       <div className="relative flex items-center justify-center">
         <div className="absolute w-24 h-24 border-t-2 border-r-2 border-[#0092FD] rounded-full animate-spin shadow-[0_0_15px_rgba(0,146,253,0.5)]" />
         <div className="relative z-10 animate-pulse">
-          <img src="/assets/img/faisal-logo.svg" alt="Logo" className="w-12 h-12 object-contain" />
+          <img src={assetUrl('assets/img/faisal-logo.svg')} alt="Logo" className="w-12 h-12 object-contain" />
         </div>
       </div>
       <div className="mt-8 text-center">

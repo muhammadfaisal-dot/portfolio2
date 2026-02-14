@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { assetUrl } from '../lib/assetPath.js'
 
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b)
 
@@ -415,7 +416,7 @@ export default function CasefileReveal({ idPrefix = '', className = '' }) {
         <div ref={innerRef} className="about-inner">
           <div className="about-scene">
             <div ref={caseWrapRef} className="about-case-wrap">
-              <img src="/assets/img/casefile.png" alt="casefile" className="about-casefile-img casefile-blur-img" />
+              <img src={assetUrl('assets/img/casefile.png')} alt="casefile" className="about-casefile-img casefile-blur-img" />
               <div 
                 ref={darkOverlayRef} 
                 className="about-casefile-dark-overlay" 
@@ -433,7 +434,7 @@ export default function CasefileReveal({ idPrefix = '', className = '' }) {
               />
               <img
                 ref={shimmerRef}
-                src="/assets/img/casefile.png"
+                src={assetUrl('assets/img/casefile.png')}
                 alt="casefile shimmer"
                 className="about-casefile-shimmer"
                 style={{ filter: `url(#${heatDistortId})` }}
@@ -443,7 +444,7 @@ export default function CasefileReveal({ idPrefix = '', className = '' }) {
                 className="about-casefile-sharp-reveal"
                 aria-hidden="true"
               >
-                <img src="/assets/img/casefile.png" alt="" />
+                <img src={assetUrl('assets/img/casefile.png')} alt="" />
               </div>
             </div>
           </div>

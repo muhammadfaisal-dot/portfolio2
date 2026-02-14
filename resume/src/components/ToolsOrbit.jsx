@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ORBIT_SKILLS } from '../data/resumeData'
+import { assetUrl } from '../lib/assetPath.js'
 
 const cx = 400
 const cy = 400
@@ -97,7 +98,7 @@ export default function ToolsOrbit() {
           <g ref={iconsRef} id="icons-content" />
           <g id="center-group">
             <rect x="360" y="360" width="80" height="80" className="center-box" rx="15" />
-            <image href="/assets/img/faisal-logo.png" x="375" y="375" width="50" height="50" />
+            <image href={assetUrl('assets/img/faisal-logo.png')} x="375" y="375" width="50" height="50" />
           </g>
         </svg>
       </div>

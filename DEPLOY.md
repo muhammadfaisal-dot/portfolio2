@@ -32,6 +32,22 @@ The build only uses:
 - `resume/` – React app
 - `public/` – Static files (project case studies, assets)
 
+## Deploy to Hostinger (or any Apache host)
+
+The same build works on Netlify and Hostinger. If the site is at **domain root** (e.g. `https://yourdomain.com/`):
+
+1. Build: `cd resume && npm run build`
+2. Upload the **contents** of `resume/dist` to your web root (e.g. `public_html`).
+3. Ensure `.htaccess` is uploaded (it’s in `dist` from `public/`). It enables SPA routing and works in subdirectories.
+
+If the site is in a **subdirectory** (e.g. `https://yourdomain.com/portfolio/`):
+
+1. Build with base URL: `cd resume && VITE_BASE_URL=/portfolio/ npm run build`
+2. Upload the contents of `resume/dist` into that subdirectory (e.g. `public_html/portfolio/`).
+3. In that folder, edit `.htaccess` and set `RewriteBase /portfolio/` (match your subdirectory).
+
+The app uses a configurable base URL so assets and routes work the same on Netlify and Hostinger.
+
 ## Site URLs After Deploy
 
 - Home: `https://yoursite.netlify.app/`

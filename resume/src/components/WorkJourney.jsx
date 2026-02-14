@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { JOURNEY_STEPS } from '../data/resumeData'
+import { assetUrl } from '../lib/assetPath.js'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -70,7 +71,7 @@ export default function WorkJourney() {
         <div className="road-container-left" />
 
         <div ref={carRef} id="car" className="absolute left-[130px] top-[100px] -translate-x-1/2 -translate-y-1/2 z-[100]">
-          <img ref={carImgRef} id="car-img" src="/assets/img/journey_car.png" alt="car" className="w-[45px] transition-transform duration-400" />
+          <img ref={carImgRef} id="car-img" src={assetUrl('assets/img/journey_car.png')} alt="car" className="w-[45px] transition-transform duration-400" />
         </div>
 
         <div className="space-y-40 pt-52">
@@ -80,7 +81,7 @@ export default function WorkJourney() {
               className={`journey-step relative grid grid-cols-[100px_60px_150px_1fr] 2xl:grid-cols-[100px_60px_150px_1fr] items-start ${i > 0 ? 'pt-14' : ''}`}
             >
               <div className="flex justify-center mt-10">
-                <img src="/assets/img/trees.png" alt="" className="step-tree w-16 h-16 object-contain" />
+                <img src={assetUrl('assets/img/trees.png')} alt="" className="step-tree w-16 h-16 object-contain" />
               </div>
 
               <div className="relative h-full flex justify-center mt-14">

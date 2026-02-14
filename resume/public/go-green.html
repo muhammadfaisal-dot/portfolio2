@@ -1132,14 +1132,15 @@ function openImpactCalculator(){
       }, 800);
     }
 
-    // Style Hover Me text via JS to match homepage exactly
+    // Style Hover Me text via JS to match homepage exactly (position + opacity)
     (function(){
       if (!hoverMeText) return;
       var s = hoverMeText.style;
-   s.position = 'absolute';
-s.bottom = '130px';
-s.right = '0px';
-s.transform = 'translateX(0%)';
+      s.position = 'absolute';
+      s.bottom = '130px';
+      s.left = '50%';
+      s.transform = 'translateX(-50%)';
+      s.color = 'rgba(255, 255, 255, 0.6)';
       s.fontFamily = "'Space Grotesk', sans-serif";
       s.fontSize = '0.85rem';
       s.fontWeight = '500';
@@ -1147,13 +1148,14 @@ s.transform = 'translateX(0%)';
       s.pointerEvents = 'none';
       s.webkitFontSmoothing = 'antialiased';
       s.MozOsxFontSmoothing = 'grayscale';
-   var dir = 1, op = 0.15;
-setInterval(function(){
-  op += dir * 0.003;
-  if (op >= 0.25) { op = 0.25; dir = -1; }
-  if (op <= 0.15) { op = 0.15; dir = 1; }
-  hoverMeText.style.color = 'rgba(255,255,255,' + op.toFixed(3) + ')';
-}, 16);
+      // Pulse 0.6 -> 1 -> 0.6 to match index.css pulse-hover (2s cycle)
+      var dir = 1, op = 0.6;
+      setInterval(function(){
+        op += dir * 0.0065;
+        if (op >= 1) { op = 1; dir = -1; }
+        if (op <= 0.6) { op = 0.6; dir = 1; }
+        hoverMeText.style.color = 'rgba(255,255,255,' + op.toFixed(3) + ')';
+      }, 16);
     })();
 
     function handleHover() {

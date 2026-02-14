@@ -18,10 +18,12 @@
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Use RewriteBase / when site is at domain root; use e.g. RewriteBase /portfolio/ when in a subdirectory (e.g. Hostinger).
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-l
-  RewriteRule . /index.html [L]
+  # Use relative index.html so SPA fallback works in subdirectories (Hostinger, etc.)
+  RewriteRule . index.html [L]
 </IfModule>

@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react'
 import Matter from 'matter-js'
+import { assetUrl } from '../lib/assetPath.js'
 
 const toolsList = [
   'Data Analysis',
@@ -134,7 +135,7 @@ export default function SkillsPills() {
     const bulb = Bodies.circle(w * 0.45, h * 0.15, 25, {
       restitution: 0.7,
       render: {
-        sprite: { texture: '/assets/img/bulb.png', xScale: 1, yScale: 1 },
+        sprite: { texture: assetUrl('assets/img/bulb.png'), xScale: 1, yScale: 1 },
       },
     })
 
@@ -321,7 +322,7 @@ export default function SkillsPills() {
         id="canvas-container"
         className="pills-canvas-container relative w-full max-w-5xl h-[400px] border shadow-2xl rounded-[20px] overflow-hidden"
         style={{
-          backgroundImage: "url('/assets/img/pills-bg.png')",
+          backgroundImage: `url('${assetUrl('assets/img/pills-bg.png')}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

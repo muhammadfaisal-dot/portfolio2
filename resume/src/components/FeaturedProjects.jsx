@@ -2,11 +2,12 @@ import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { projectData } from '../data/projectData'
+import { assetUrl } from '../lib/assetPath.js'
 
 const PROJECT_IMAGES = [
-  '/assets/img/housing-project.png',
-  '/assets/img/bank-project.png',
-  '/assets/img/go-green-project.png',
+  assetUrl('assets/img/housing-project.png'),
+  assetUrl('assets/img/bank-project.png'),
+  assetUrl('assets/img/go-green-project.png'),
 ]
 
 export default function FeaturedProjects() {
@@ -63,9 +64,9 @@ export default function FeaturedProjects() {
   const proj = projectData[currentIndex]
 
   return (
-    <section id="featured-projects" className="relative 2xl:h-[80vh] h-[100vh] 2xl:mt-20 w-full px-16 lg:px-24 2xl:px-32 max-w-7xl 2xl:max-w-[1600px] mx-auto overflow-x-visible overflow-y-hidden flex flex-col justify-center">
-      <div className="flex flex-col border-b border-white/10 pb-4 mb-8 featured-projects-header">
-        <h2 className="text-2xl 2xl:text-4xl font-bold 2xl:mb-10 mb-6">Featured Projects</h2>
+    <section id="featured-projects" className="relative w-full px-16 lg:px-24 2xl:px-32 max-w-7xl 2xl:max-w-[1600px] mx-auto overflow-x-visible py-12 lg:py-16 2xl:py-20 flex flex-col">
+      <div className="flex flex-col border-b border-white/10 pb-4 mb-6 lg:mb-8 featured-projects-header">
+        <h2 className="text-2xl 2xl:text-4xl font-bold mb-4 2xl:mb-6">Featured Projects</h2>
         <div className="flex justify-start items-end gap-14 sm:gap-20 lg:gap-24 2xl:gap-28" id="tab-container">
           {projectData.map((p, i) => (
             <button
@@ -101,7 +102,7 @@ export default function FeaturedProjects() {
         </div>
       </div>
 
-      <div className="grid lg:grid-cols-[minmax(760px,1fr)_1fr] gap-10 lg:gap-16 2xl:gap-20 items-end flex-grow overflow-visible featured-projects-content">
+      <div className="grid lg:grid-cols-[minmax(760px,1fr)_1fr] gap-8 lg:gap-12 2xl:gap-16 items-end overflow-visible featured-projects-content">
         <div className="relative h-full flex items-center overflow-visible">
           <div id="text-content" className="w-full overflow-visible">
             <div className="project-text w-full">

@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import { CARDS } from '../data/cardsData'
+import { assetUrl } from '../lib/assetPath.js'
 
 function shuffleArray(arr) {
   const a = [...arr]
@@ -79,7 +80,7 @@ export default function CardDeck() {
           >
             <div id="deckImg">
               <img
-                src="/assets/cards/deck-mockup.png"
+                src={assetUrl('assets/cards/deck-mockup.png')}
                 alt="Deck"
                 className="w-full h-full object-cover"
               />

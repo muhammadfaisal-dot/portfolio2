@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import Footer from './Footer'
+import { assetUrl } from '../lib/assetPath.js'
 
 const clamp = (v, a, b) => Math.min(Math.max(v, a), b)
 
@@ -389,7 +390,7 @@ export default function AboutPage() {
         <div ref={aboutInnerRef} className="about-inner">
           <div id="scene" className="about-scene">
             <div ref={caseWrapRef} id="caseWrap" className="about-case-wrap">
-              <img id="casefile" src="/assets/img/casefile.png" alt="casefile" className="about-casefile-img" />
+              <img id="casefile" src={assetUrl('assets/img/casefile.png')} alt="casefile" className="about-casefile-img" />
               <div 
                 ref={darkOverlayRef}
                 id="darkOverlay"
@@ -408,7 +409,7 @@ export default function AboutPage() {
               <img
                 ref={shimmerRef}
                 id="casefileShimmer"
-                src="/assets/img/casefile.png"
+                src={assetUrl('assets/img/casefile.png')}
                 alt="casefile shimmer"
                 className="about-casefile-shimmer"
               />
