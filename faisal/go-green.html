@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Green - Digital Sustainability - Faisal</title>
+    <link rel="shortcut icon" href="assets/img/faisal-logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0092FD',
+                        dark: '#050505',
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #ffffff; -webkit-font-smoothing: antialiased; }
+        .glass {  border: 1px solid rgba(255, 255, 255, 0.08); }
+        .method-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); flex-grow: 1; }
+        img { max-width: 100%; height: auto; object-fit: cover; }
+        .glass-nav { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+        /* Smooth height transition ke liye custom CSS */
+        .accordion-item.active .accordion-content {
+        max-height: 1000px; /* Isko barha diya taaki image na kate */
+        opacity: 1;
+        overflow: visible; /* Expansion ke baad cutting rokhne ke liye */
+    }
+
+    /* Arrow rotation logic */
+    .accordion-item.active .arrow-rotate {
+        transform: rotate(180deg);
+    }
+
+    /* Image zoom animation fix */
+    .accordion-item.active .active-img {
+        transform: scale(1);
+    }
+/* --- Base Styles --- */
+.ic-overlay {
+    position: fixed; 
+    inset: 0; 
+    background: rgba(0,0,0,0.85);
+    display: none; 
+    place-items: center; 
+    z-index: 10000; 
+    padding: 10px;
+}
+
+.ic-overlay.is-open { display: grid; }
+
+.ic-modal {
+    background: #111; 
+    width: 100%; 
+    max-width: 680px;
+    height: 95vh; 
+    border-radius: 18px; 
+    position: relative;
+    color: white;  
+    display: flex;
+    flex-direction: column; 
+    padding: 15px; 
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ic-header { text-align: center; margin-bottom: 10px; flex-shrink: 0; }
+.ic-header h1 { font-size: 22px; margin: 0; font-weight: 800; }
+.ic-header p { font-size: 12px; opacity: 0.6; margin: 2px 0; }
+
+.ic-body {
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px;
+    flex: 1; 
+    min-height: 0;
+}
+
+.ic-panel { border-radius: 18px; padding: 15px; display: flex; flex-direction: column; }
+.ic-panel-blue { background: #0092FD; }
+.ic-panel-green { background: #3CE681; color: #2EA25D; }
+
+.ic-panel h2 { font-size: 16px; margin: 0 0 10px; font-weight: 800; }
+
+.ic-fields-stack { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-evenly; }
+.ic-field span { display: block; font-size: 10.5px; font-weight: 600; margin-bottom: 2px; }
+.ic-field input {
+    width: 100%; background: #60b4ff; border: none;
+    border-radius: 8px; padding: 6px 10px; font-size: 18px;
+    color: white; font-weight: 800; outline: none; box-sizing: border-box;
+}
+
+input::-webkit-inner-spin-button {
+    background-color: #0092FD; border-radius: 4px;
+    width: 20px; height: 26px; opacity: 1; cursor: pointer; margin-left: 5px;
+}
+
+.ic-grid-2x2 {
+    margin-top: 25px;
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    grid-template-rows: 1fr 1fr; 
+    gap: 8px;  
+}
+
+.ic-card {
+    background: rgba(255,255,255,0.35); border-radius: 14px;
+    padding: 10px; display: flex; flex-direction: column; justify-content: center;
+    height: 100px;
+}
+
+.ic-card svg { width: 30px; height: 30px; margin-bottom: 6px; }
+.lbl { font-size: 10px; font-weight: 700; line-height: 1.1; display: block; height: 22px; }
+.val { font-size: 24px; font-weight: 900; margin-top: 2px; }
+
+.ic-note-sec { margin-top: 20px; }
+.ic-note-sec-first { font-size: 10px; margin: 0; line-height: 1.2; color: #5D5D5D; }
+.ic-note-sec-last { font-size: 10px; display: block; position: absolute; bottom: 33px; color: #5D5D5D; }
+.ic-foot { font-size: 10px; margin-top: 5px; opacity: 0.8; }
+
+.ic-close-btn {
+    position: absolute; top: 15px; right: 15px; 
+    background: white; border: none; width: 30px; height: 30px; color: #050505;
+    border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4); font-size: 18px;
+}
+
+/* --- Responsive for Large Screens (Desktop/2K) --- */
+@media (min-width: 1440px) {
+    .ic-modal {
+        max-width: 850px;
+        padding: 30px;
+        border-radius: 24px;
+    }
+    .ic-header h1 { font-size: 30px; }
+    .ic-header p { font-size: 14px; }
+    .ic-body { gap: 20px; }
+    .ic-panel { padding: 25px; }
+    .ic-panel h2 { font-size: 20px; }
+    .ic-field span { font-size: 13px; }
+    .ic-field input { font-size: 22px; padding: 12px; }
+    .ic-card { height: 130px; }
+    .val { font-size: 32px; }
+    .lbl { font-size: 12px; }
+    .ic-note-sec-first, .ic-note-sec-last, .ic-foot { font-size: 12px; }
+}
+
+/* --- Responsive for Ultra Large Screens (4K/Ultrawide) --- */
+@media (min-width: 2500px) {
+    .ic-modal {
+        max-width: 1200px;
+        height: 80vh;
+        padding: 50px;
+        border-radius: 40px;
+    }
+    .ic-header h1 { font-size: 48px; margin-bottom: 10px; }
+    .ic-header p { font-size: 20px; }
+    .ic-body { gap: 40px; }
+    .ic-panel { padding: 40px; border-radius: 30px; }
+    .ic-panel h2 { font-size: 32px; margin-bottom: 25px; }
+    .ic-field span { font-size: 18px; margin-bottom: 10px; }
+    .ic-field input { font-size: 36px; padding: 20px; border-radius: 15px; }
+    .ic-grid-2x2 { gap: 20px; margin-top: 40px; }
+    .ic-card { height: 180px; border-radius: 25px; padding: 20px; }
+    .ic-card svg { width: 50px; height: 50px; }
+    .lbl { font-size: 18px; height: 40px; }
+    .val { font-size: 50px; }
+    .ic-note-sec-first, .ic-note-sec-last, .ic-foot { font-size: 18px; }
+    .ic-close-btn { width: 50px; height: 50px; font-size: 24px; }
+}
+
+/* --- Mobile View --- */
+@media (max-width: 600px) {
+    .ic-body { grid-template-columns: 1fr; }
+    .ic-modal { height: 95vh; overflow-y: auto; }
+    .ic-note-sec-last { position: relative; bottom: 0; margin-top: 20px; }
+}
+   #portfolio-container {
+      width: 80%;
+      max-width: 1200px;
+      border: 1px solid #222;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+      background: #000;
+    }
+
+    #game-section {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      background: #000;
+      cursor: pointer;
+    }
+
+    canvas { display: block; filter: contrast(1.2) grayscale(1); width: 100%; height: 100%; }
+
+    /* Updated Modern Popup with Left Entrance */
+    #bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px); 
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px; 
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      z-index: 1000;
+      white-space: nowrap;
+      
+      /* Start from Left & Rotated */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-40px) translateY(10px) rotate(-15deg) scale(0.6);
+      transition: 
+        opacity 0.3s ease-out, 
+        transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Ultra smooth ease out */
+    }
+
+    /* Active State - Slips into place */
+    #bubble.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+
+    .instructions {
+      height: 5vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080808;
+      color: #0092FD;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-top: 1px solid #1a1a1a;
+    }
+    
+    .key-hint { color: #0092FD; margin: 0 5px; font-weight: bold; border: 1px solid #333; padding: 1px 6px; border-radius: 3px; }
+
+    </style>
+</head>
+<body >
+
+
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[50%] h-[30%] bg-brand/10 blur-[120px] -z-10"></div>
+
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto px-6 lg:px-0 pb-24">
+        
+        <header class="mt-20 pt-24 pb-12 text-center animate__animated animate__fadeIn">
+            <h1 class="text-5xl 2xl:text-6xl font-bold mb-3">
+                Go Green
+            </h1>
+            <p class="text-brand text-[26px] font-bold">
+                Introducing Go Green Journey - digital sustainability program
+            </p>
+        </header>
+
+        <section class="mb-20 max-w-5xl   2xl:max-w-7xl mx-auto animate__animated animate__fadeInUp">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-dark group">
+                <img src="assets/img/go_green.png" alt="Digital Model Dashboard" class="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+        </section>
+
+        <section class="max-w-5xl  2xl:max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-stretch mb-1">
+            <div class="flex-1 animate__animated animate__fadeInLeft">
+                <h3 class="text-2xl md:text-3xl 2xl:text-4xl    font-bold mb-5 flex items-center">
+                     Overview
+                </h3>
+                <p class="text-white text-sm 2xl:text-xl  md:text-base leading-[1.8] max-w-4xl">
+                    To shift customers away from expensive, paper-based statements toward digital e-statements — by giving them a motivational factor — reducing operational cost and environmental footprint for one of Pakistan’s largest banks.
+                </p>
+            </div>
+
+            <div class="w-full max-w-xs glass p-6 rounded-xl flex flex-col justify-between animate__animated animate__fadeInRight">
+                <div class="space-y-2">
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Client</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">United Bank Limited</span>
+                    </div>
+                    <div class="h-[1px] bg-white/5"></div>
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Year</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">2023</span>
+                    </div>
+                    <div class="h-[1px] bg-white/5"></div>
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Role</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">Innovation Designer</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-5xl  2xl:max-w-7xl mx-auto 2xl:mt-10  animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+            <div class="max-w-5xl  2xl:max-w-7xl">
+                <h2 class="text-2xl md:text-3xl 2xl:text-4xl  font-bold  mb-5 flex items-center">
+                     The Challenge
+                </h2>
+                <p class="text-white text-sm 2xl:text-xl md:text-base leading-[1.8]">
+                    Even though UBL offers multiple digital channels for e-statements, customers overwhelmingly prefer paper — creating unnecessary cost and waste.
+                </p>
+            </div>
+        </section>
+
+
+        <section>
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto space-y-4 mt-20">
+        <h2 class="text-2xl md:text-3xl 2xl:text-4xl md:text-3xl font-bold text-white">Defining the Problem</h2>
+        <p class="text-gray-400 text-sm md:text-base 2xl:text-xl">Paper Statements issued in July 2023, were 93% for Individual Accounts
+Despite this:</p>
+        
+        
+    </div>
+    <div class="max-w-6xl 2xl:max-w-7xl overflow-hidden p-2 mt-10 flex gap-10 items-center justify-center">
+                <img src="assets/img/go-green-chart1.png" height="auto" width="500px" alt="" class="   opacity-80 transition-all duration-700">
+                <img src="assets/img/pkr.png" height="auto" width="500px" alt="" class=" opacity-80 transition-all duration-700">
+            </div>
+   
+</section>
+
+    </div>
+
+
+
+<section class=" w-full flex flex-col items-center justify-center px-8 space-y-2 ">
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto ">
+        <h2 class="text-2xl md:text-3xl 2xl:text-4xl md:text-2xl md:text-3xl 2xl:text-4xl font-light text-center text-white ">If we migrate <span class="text-[#3CE681] font-bold">70%</span> of individual account statement, <br> we can potentially save <span class="text-[#3CE681] font-bold">PKR 25 M</span> per month.</h2>
+
+    </div>
+    
+    
+        <div class="max-w-6xl mx-auto px-8">
+            
+                <img src="assets/img/go-green-table.svg" alt="Table">
+            
+        </div>
+    </div>
+</section>
+
+
+    <section class="max-w-5xl   2xl:max-w-7xl mx-auto text-center animate__animated animate__fadeInDown mt-10">
+        <h1 style=" line-height: 60px;" class="text-4xl md:text-5xl 2xl:text-6xl font-extrabold mb-6">
+            How might we  <span class="text-brand ">shift</span> 
+            users to more <span class="text-brand">sustainable</span> Channel <span class="text-brand">✦</span>
+        </h1>
+    </section>
+    
+<section class="  px-4 font-['Space_Grotesk'] text-white h-auto overflow-visible mt-20" >
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto text-center">
+        
+        <h2 class=" text-sm md:text-base 2xl:text-xl mb-2">
+            After 223 interviews, I analyzed the need of motivation and <b>environmental storytelling</b>. Thus introduced 
+        </h2>
+        <h2 class="font-bold text-2xl md:text-3xl 2xl:text-4xl  mb-6 text-[#3CE681] ">
+            “Go Green"
+        </h2>
+        <h2 class=" text-sm md:text-base 2xl:text-xl mb-2">
+            The storytelling must start with <b>“WHY THE USER SHOULD NOT GO TO THE BRANCH”</b>, Thus I defined a calculator 
+        </h2>
+
+        
+    </div>
+</section>
+
+<section class="flex flex-col items-center justify-center mt-20 px-6">
+    <div class="w-full max-w-5xl   2xl:max-w-7xl space-y-4">
+        
+        <div class="accordion-item group border border-white/10 rounded-xl bg-gradient-to-r from-[#111111] to-[#0a0a0a] overflow-hidden transition-all duration-300">
+            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                <div class="flex items-center gap-4">
+                    <div class="w-3.5 h-3.5 rounded-full border border-brand"></div>
+                    <span class="text-gray-200 font-light text-xl tracking-wide">How much carbon dioxide (CO2) is emitted when driving to the branch?</span>
+                </div>
+                <div class="arrow-rotate flex items-center justify-center transition-transform duration-300">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.24 22.14L6.24 9.71C5.55 8.63 6.32 7.21 7.61 7.21H24.39C25.68 7.21 26.45 8.63 25.76 9.71L17.76 22.14C17.03 23.28 14.97 23.28 14.24 22.14Z" 
+                              fill="#0095FF" stroke="#0095FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="accordion-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out">
+                <div class="p-6 pt-0">
+                    <div class="overflow-hidden rounded-lg border border-white/5">
+                        <img src="assets/img/accordian1.svg" class="w-full h-auto object-cover scale-110 transition-transform duration-700 active-img" alt="content">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item group border border-white/10 rounded-xl bg-[#111111] overflow-hidden transition-all duration-300">
+            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                <div class="flex items-center gap-4">
+                    <div class="w-3.5 h-3.5 rounded-full border border-brand"></div>
+                    <span class="text-gray-200 font-light text-xl tracking-wide">What are the benefits of using our green branch services?</span>
+                </div>
+                <div class="arrow-rotate flex items-center justify-center transition-transform duration-300">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.24 22.14L6.24 9.71C5.55 8.63 6.32 7.21 7.61 7.21H24.39C25.68 7.21 26.45 8.63 25.76 9.71L17.76 22.14C17.03 23.28 14.97 23.28 14.24 22.14Z" 
+                              fill="#0095FF" stroke="#0095FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="accordion-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out">
+                <div class="p-6 pt-0">
+                    <img src="assets/img/accordian2.svg" class="w-full  object-cover rounded-lg scale-110 transition-transform duration-700 active-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item group border border-white/10 rounded-xl bg-[#111111] overflow-hidden transition-all duration-300">
+            <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between p-6 text-left focus:outline-none">
+                <div class="flex items-center gap-4">
+                    <div class="w-3.5 h-3.5 rounded-full border border-brand "></div>
+                    <span class="text-gray-200 font-light text-xl tracking-wide">Track your carbon footprint in real-time.</span>
+                </div>
+                <div class="arrow-rotate flex items-center justify-center transition-transform duration-300">
+                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14.24 22.14L6.24 9.71C5.55 8.63 6.32 7.21 7.61 7.21H24.39C25.68 7.21 26.45 8.63 25.76 9.71L17.76 22.14C17.03 23.28 14.97 23.28 14.24 22.14Z" 
+                              fill="#0095FF" stroke="#0095FF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </button>
+            <div class="accordion-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out">
+                <div class="p-6 pt-0">
+                    <img src="assets/img/accordian3.svg" class="w-full object-cover rounded-lg scale-110 transition-transform duration-700 active-img">
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <button class="ic-open-btn bg-white text-brand mt-10 px-8 py-3.5 text-[10px] 2xl:text-[14px] font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:bg-white hover:shadow-[0_0_25px_5px_rgba(1,91,183,0.6)] active:scale-95" onclick="openImpactCalculator()">
+                                 Try the Calculator
+                                </button>
+             <div id="impactCalcOverlay" class="ic-overlay">
+  <div class="ic-modal">
+    <div class="ic-header">
+      <h1>Try the Impact Calculator</h1>
+      <p>Estimate your impact by using digital banking</p>
+    </div>
+
+    <div class="ic-body">
+      <section class="ic-panel ic-panel-blue">
+        <h2>Trip & Car Details</h2>
+        <div class="ic-fields-stack">
+          <div class="ic-field">
+            <span>Time to branch (one-way, min)</span>
+            <input type="number" id="icTime" value="10">
+          </div>
+          <div class="ic-field">
+            <span>Average Speed (Km/h)</span>
+            <input type="number" id="icSpeed" value="70">
+          </div>
+          <div class="ic-field">
+            <span>Fuel Efficiency (Km/L)</span>
+            <input type="number" id="icEfficiency" value="12">
+          </div>
+          <div class="ic-field">
+            <span>Fuel Price (SAR/L)</span>
+            <input type="number" id="icFuelPrice" value="4">
+          </div>
+          <div class="ic-field">
+            <span>Visits per month</span>
+            <input type="number" id="icVisits" value="4">
+          </div>
+        </div>
+        <div class="ic-foot">Assume 2,338g CO₂ per Litre</div>
+      </section>
+
+      <section class="ic-panel ic-panel-green">
+        <h2 style="color: #2B5D40;">Your Impact</h2>
+        <div class="ic-grid-2x2">
+          <div class="ic-card">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.97 0-1.92 1.41-3.21 3.11-3.6V3.5h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.07.68-2.07 1.47 0 .89.86 1.39 2.91 1.91 2.52.65 3.94 1.82 3.94 4.01 0 2.21-1.61 3.51-3.45 3.73z"/></svg>
+            <span class="lbl" style="color: #5D5D5D;">Estimated amount of money you are saving</span>
+            <span class="val" id="icMoney">SAR 0</span>
+          </div>
+          <div class="ic-card">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8s8 3.58 8 8s-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            <span class="lbl" style="color: #5D5D5D;">Estimated amount of time saved</span>
+            <span class="val" id="icTimeSaved">0 min</span>
+          </div>
+          <div class="ic-card">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v7.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5z"/></svg>
+            <span class="lbl" style="color: #5D5D5D;">Estimated amount of fuel saved</span>
+            <span class="val" id="icFuel">0 L</span>
+          </div>
+          <div class="ic-card">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+            <span class="lbl" style="color: #5D5D5D;">Estimated carbon emission avoided</span>
+            <span class="val" id="icCO2">0 Kg</span>
+          </div>
+        </div>
+        <div class="ic-note-sec">
+          <p class="ic-note-sec-first">Every time you use digital services instead of visiting the branch, you save this CO₂ and money.</p>
+          <p class="ic-note-sec-last">All the impacts are per month basis</p>
+        </div>
+      </section>
+    </div>
+
+    <button class="ic-close-btn" onclick="closeImpactCalculator()">✕</button>
+  </div>
+</div>   
+</section>
+
+    <script>
+        
+    function toggleAccordion(button) {
+        const currentItem = button.parentElement;
+        const allItems = document.querySelectorAll('.accordion-item');
+
+        // Doosre saare band karne ke liye (Optional)
+        allItems.forEach(item => {
+            if (item !== currentItem) {
+                item.classList.remove('active');
+            }
+        });
+
+        // Current wale ko toggle karein
+        currentItem.classList.toggle('active');
+    }
+
+    </script>
+
+ 
+<section class="max-w-5xl   2xl:max-w-7xl mx-auto text-center animate__animated animate__fadeInDown mt-10">
+        <h1 style=" line-height: 60px;" class="text-4xl md:text-5xl 2xl:text-6xl font-extrabold mb-6">
+            Introducing <span class="text-[#3CE681] font-bold">Go Green</span> - a dynamic calculated Impact
+        </h1>
+    </section>
+    <section class="flex  justify-center items-center  px-6 ">
+    <div class="w-full max-w-5xl   2xl:max-w-7xl  shadow-2xl overflow-hidden">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 ">
+            
+            <div class="space-y-8">
+    <ul class="space-y-6 pl-2 mt-20">
+        <li class="flex items-start text-white text-sm md:text-lg group">
+            <span class="w-2 h-2 rounded-full border border-brand mr-4 mt-2 flex-shrink-0 group-hover:bg-[#0095FF] transition-all duration-300 shadow-[0_0_8px_rgba(0,149,255,0.4)]"></span>
+            <span class="leading-relaxed">A dynamic calculation based on the above calculation that results in estimated savings of money, CO2, and time.</span>
+        </li>
+
+        <li class="flex items-start text-white text-sm md:text-lg group">
+            <span class="w-2 h-2 rounded-full border border-brand mr-4 mt-2 flex-shrink-0 group-hover:bg-[#0095FF] transition-all duration-300 shadow-[0_0_8px_rgba(0,149,255,0.4)]"></span>
+            <span class="leading-relaxed">Users can see <strong class="text-white font-medium">“My Impact”</strong> and get motivated to stay stick to digital payments only.</span>
+        </li>
+
+        <li class="flex items-start text-white text-sm md:text-lg group">
+            <span class="w-2 h-2 rounded-full border border-brand mr-4 mt-2 flex-shrink-0 group-hover:bg-[#0095FF] transition-all duration-300 shadow-[0_0_8px_rgba(0,149,255,0.4)]"></span>
+            <span class="leading-relaxed">User can <strong class="text-white font-medium">“Go Green”</strong> by subscribing to digital statement and reduce their carbon footprint.</span>
+        </li>
+    </ul>
+</div>
+
+            <div class="flex items-center justify-center gap-6 md:gap-8">
+                <div class="w-1/2 transform transition-transform duration-500 hover:scale-105">
+                    <img src="assets/img/impact.png" alt="Impact Screen" class="w-full h-auto rounded-[2.5rem] border-4 border-[#1a1a1a] shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                </div>
+                
+                <div class="w-1/2 mt-10 pt-2 transform transition-transform duration-500 hover:scale-105">
+                    <img src="assets/img/my-impact.png" alt="My Impact Details" class="w-full h-auto rounded-[2.5rem] border-4 border-[#1a1a1a] shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="max-w-5xl   2xl:max-w-7xl mx-auto mt-10 px-6">
+    <div class="mb-6 text-left">
+        <h2 class="text-2xl md:text-3xl 2xl:text-4xl md:text-3xl  font-bold flex items-center">
+                     Go Green Journey
+                </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="group overflow-hidden transition-all duration-500">
+            <img src="assets/img/impact-journey.png" class="w-full h-auto object-contain p-2 " alt="App Screen 1">
+        </div>
+
+        <div class="group overflow-hidden transition-all duration-500">
+            <img src="assets/img/go-green-journey.png" class="w-full h-auto object-contain p-2 " alt="App Screen 2">
+        </div>
+
+        <div class="group overflow-hidden transition-all duration-500">
+            <img src="assets/img/digital-statements.png" class="w-full h-auto object-contain p-2 " alt="App Screen 3">
+        </div>
+
+        <div class="group overflow-hidden  transition-all duration-500">
+            <img src="assets/img/successfull.png" class="w-full h-auto object-contain p-2 " alt="App Screen 4">
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+<section class="max-w-5xl   2xl:max-w-7xl mx-auto mt-10">
+    <h2 class="text-3xl font-bold text-white mb-4 animate__animated animate__zoomIn">Impact</h2>
+    
+    <div class="text-left max-w-5xl   2xl:max-w-7xl mx-auto space-y-8 animate__animated animate__fadeInUp">
+        <p class="text-zinc-400 text-lg leading-relaxed">
+            Total impact seen by Phase 1 in Oct 2023:
+        </p>
+
+       <ul class="space-y-4 pl-2">
+    <li class="flex items-start text-white text-sm md:text-base 2xl:text-xl group">
+        <span class="w-2 h-2 rounded-full border border-brand mt-1.5 mr-4 group-hover:bg-brand transition-colors shrink-0"></span>
+        <span class="text-brand pr-2">
+            389 K
+        </span>  customers migrated to digital statements
+    </li>
+    <li class="flex items-start text-white text-sm md:text-base 2xl:text-xl group">
+        <span class="w-2 h-2 rounded-full border border-brand mt-1.5 mr-4 group-hover:bg-brand transition-colors shrink-0"></span>
+        <span class="text-brand pr-2">
+            PKR 17.5 M
+        </span>   saved by sending digital statements instead of paper.
+    </li>
+
+</ul>
+    </div>
+</section>
+
+<section class="max-w-4xl mx-auto mt-20 mb-10">
+    <h2 class=" md:text-5xl 2xl:text-6xl font-extrabold text-white text-center">
+        What This Project Shows <span class="text-brand">About Me</span>
+    </h2>
+</section>
+<section class="max-w-6xl 2xl:max-w-7xl mx-auto  flex flex-col items-center justify-center">
+<div id="portfolio-container">
+    <div id="game-section">
+      <div id="bubble"></div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="instructions text-brand">
+      Use <span class="key-hint text-brand">SPACE</span> or <span class="key-hint">CLICK</span> to see expertise
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+ <footer class=" text-white py-12">
+    
+    <div class="px-6 md:px-12">
+        <div class="w-full h-[1px] bg-gray-800 mb-10"></div>
+    </div>
+
+    <p class="text-center">powered by faisal — thinking in systems.</p>
+    </div>
+</footer>
+<script>
+    const startCounter = (el) => {
+        const target = +el.getAttribute('data-target');
+        const count = +el.innerText;
+        const speed = 100; // Speed of animation
+        const inc = target / speed;
+
+        if (count < target) {
+            el.innerText = Math.ceil(count + inc);
+            setTimeout(() => startCounter(el), 20);
+        } else {
+            el.innerText = target;
+        }
+    };
+
+    const observerOptions = {
+        threshold: 0.5 // Start when 50% of section is visible
+    };
+
+function openImpactCalculator(){
+    document.getElementById("impactCalcOverlay").classList.add("is-open");
+    recalc();
+  }
+  function closeImpactCalculator(){
+    document.getElementById("impactCalcOverlay").classList.remove("is-open");
+  }
+
+  const inps = ["icTime","icSpeed","icEfficiency","icFuelPrice","icVisits"];
+  inps.forEach(id => document.getElementById(id).addEventListener("input", recalc));
+
+  function recalc(){
+    const t = parseFloat(document.getElementById("icTime").value) || 0;
+    const s = parseFloat(document.getElementById("icSpeed").value) || 0;
+    const e = parseFloat(document.getElementById("icEfficiency").value) || 1;
+    const p = parseFloat(document.getElementById("icFuelPrice").value) || 0;
+    const v = parseFloat(document.getElementById("icVisits").value) || 0;
+
+    const fuel = ((s * (t / 60) * 2) / e) * v;
+    
+    document.getElementById("icMoney").innerText = `SAR ${Math.round(fuel * p)}`;
+    document.getElementById("icTimeSaved").innerText = `${(t * 2 * v)} min`;
+    document.getElementById("icFuel").innerText = `${fuel.toFixed(1)} L`;
+    document.getElementById("icCO2").innerText = `${((fuel * 2338)/1000).toFixed(1)} Kg`;
+  }
+
+//   game
+    const container = document.getElementById("game-section");
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const bubble = document.getElementById("bubble");
+
+    const config = {
+      gravity: 3000,
+      jumpForce: -1000,
+      runSpeed: 300,
+      scale: 0.5,
+      groundY: 0.85
+    };
+
+    let state = {
+      p: { x: 0, y: 0, vy: 0, onGround: true, frame: 0 },
+      scroll: 0,
+      lastTime: 0,
+      skillIdx: 0
+    };
+
+    const SKILLS = ["I bridge CX, sustainability, and business outcomes", "Created financial + ecological models to justify the product", "Designed an environmental-impact framework from scratch"];
+    const spriteSheet = new Image();
+    spriteSheet.src = "assets/img/limbo_sprites_clean.png";
+
+    const gnarledTrees = Array.from({length: 12}, () => ({
+      x: Math.random() * 5000,
+      depth: 0.3 + Math.random() * 0.7,
+      trunkW: 25, 
+      h: 400 + Math.random() * 300,
+      curve: (Math.random() - 0.5) * 60,
+      branches: Array.from({length: 5}, () => ({
+        relY: 0.3 + Math.random() * 0.5,
+        len: 60 + Math.random() * 80,
+        angle: -Math.PI/3 - Math.random() * Math.PI/2,
+        twist: (Math.random() - 0.5) * 30
+      }))
+    }));
+
+    function resize() {
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+      state.p.y = canvas.height * config.groundY;
+    }
+    window.onresize = resize; resize();
+
+    function drawGnarledTree(tx, t) {
+      const h = canvas.height * config.groundY;
+      const d = Math.floor(t.depth * 50);
+      ctx.fillStyle = ctx.strokeStyle = `rgb(${d},${d},${d})`;
+      ctx.beginPath();
+      let rootW = t.trunkW * t.depth;
+      ctx.moveTo(tx - rootW/2, h);
+      ctx.quadraticCurveTo(tx + t.curve, h - t.h/2, tx, h - t.h);
+      ctx.lineWidth = rootW; ctx.lineCap = "round"; ctx.stroke();
+      t.branches.forEach(b => {
+        let bY = h - (t.h * b.relY), bX = tx + (t.curve * (1 - b.relY)); 
+        ctx.lineWidth = 3 * t.depth; ctx.beginPath(); ctx.moveTo(bX, bY);
+        ctx.quadraticCurveTo(bX + Math.cos(b.angle)*b.len*0.5, bY + Math.sin(b.angle)*b.len*0.5 + b.twist, bX + Math.cos(b.angle)*b.len, bY + Math.sin(b.angle)*b.len);
+        ctx.stroke();
+      });
+    }
+
+    function doJump() {
+      if(state.p.onGround) {
+        state.p.vy = config.jumpForce;
+        state.p.onGround = false;
+        
+        // Popup trigger with Skill Change
+        bubble.innerText = SKILLS[state.skillIdx % SKILLS.length];
+        state.skillIdx++;
+        
+        // Animation reset & start
+        bubble.classList.remove('active');
+        void bubble.offsetWidth; // Force reflow for animation restart
+        bubble.classList.add('active');
+        
+        setTimeout(() => bubble.classList.remove('active'), 5000);
+      }
+    }
+
+    function update(dt) {
+      state.scroll += config.runSpeed * dt;
+      state.p.vy += config.gravity * dt;
+      state.p.y += state.p.vy * dt;
+      const groundY = canvas.height * config.groundY;
+      if (state.p.y >= groundY) {
+        state.p.y = groundY; state.p.vy = 0; state.p.onGround = true;
+      }
+      if (state.p.onGround) state.p.frame = (state.p.frame + 12 * dt) % 8;
+      else state.p.frame = 3; 
+    }
+
+    function draw() {
+      // Background & Moon
+      const sky = ctx.createRadialGradient(canvas.width/2, canvas.height/4, 20, canvas.width/2, canvas.height/4, canvas.width/1.2);
+      sky.addColorStop(0, "#333"); sky.addColorStop(1, "#000");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.beginPath(); ctx.arc(canvas.width/2, canvas.height/4, 40, 0, Math.PI*2); ctx.fill();
+
+      gnarledTrees.forEach(t => {
+        let tx = (t.x - state.scroll * t.depth) % (canvas.width + 600);
+        if (tx < -300) t.x += canvas.width + 800;
+        drawGnarledTree(tx, t);
+      });
+
+      // Fog
+      const fog = ctx.createLinearGradient(0, canvas.height*0.4, 0, canvas.height*config.groundY);
+      fog.addColorStop(0, "transparent"); fog.addColorStop(1, "rgba(255,255,255,0.05)");
+      ctx.fillStyle = fog; ctx.fillRect(0, canvas.height*0.3, canvas.width, canvas.height*0.6);
+
+      // Ground
+      ctx.fillStyle = "#000"; ctx.fillRect(0, canvas.height * config.groundY, canvas.width, canvas.height);
+      for(let i=0; i<canvas.width; i+=5) {
+          let gh = 10 + Math.sin(i * 0.15 + state.scroll * 0.05) * 6;
+          ctx.beginPath(); ctx.moveTo(i, canvas.height*config.groundY); ctx.lineTo(i+2, canvas.height*config.groundY-gh); ctx.lineTo(i+5, canvas.height*config.groundY); ctx.fill();
+      }
+
+      // Sprite & Popup Position
+      if (spriteSheet.complete) {
+        const sw = spriteSheet.width / 8, sh = spriteSheet.height / 2;
+        const dw = sw * config.scale, dh = sh * config.scale;
+        const charX = canvas.width * 0.2, charY = state.p.y - dh;
+        
+        ctx.drawImage(spriteSheet, Math.floor(state.p.frame)*sw, (state.p.onGround?0:sh), sw, sh, charX, charY, dw, dh);
+        
+        // Positioning the bubble at the right corner of head
+        if (bubble.classList.contains('active')) {
+          bubble.style.left = (charX + (dw * 0.85)) + "px"; 
+          bubble.style.top = (charY - 15) + "px"; 
+        }
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.033, (now - state.lastTime) / 1000);
+      state.lastTime = now;
+      update(dt); draw();
+      requestAnimationFrame(loop);
+    }
+
+    container.addEventListener("mousedown", doJump);
+    window.addEventListener("keydown", (e) => { 
+  // Agar Space dabaya jaye to scroll roko aur jump karo
+  if(e.code === "Space") {
+    e.preventDefault(); // Ye line scroll honay se rokegi
+    doJump(); 
+  }
+});
+    requestAnimationFrame(loop);
+</script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="assets/Js/header.js"></script>
+</body>
+</html>

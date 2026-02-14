@@ -1,0 +1,54 @@
+/*
+  Non-Retina screen fix.
+  JS adds class "non-retina" to <html> when devicePixelRatio < 1.5.
+  On Mac Retina (dpr >= 2) these rules never apply.
+
+  CSS zoom scales EVERYTHING uniformly — text, spacing, images, containers —
+  so the entire page looks identical to Mac Retina, just physically smaller
+  to match the screen's pixel density.
+
+  This is the only reliable approach because:
+  - font-size scaling breaks all rem-based layouts (grids, containers, padding)
+  - transform: scale() doesn't affect layout flow
+  - Individual overrides require patching every section endlessly
+*/
+
+html.non-retina {
+  zoom: 0.75 !important;
+}
+
+/* ---- Navbar ----
+   Counter-scale the header so it renders at 100% (same as project pages).
+   zoom on a child overrides the parent zoom for that subtree.
+   1 / 0.75 ≈ 1.3333 → renders at true 100% size. */
+html.non-retina header {
+  zoom: 1.3333 !important;
+}
+
+/* ---- Homepage Hero ----
+   With zoom 0.75 the effective viewport is wider (innerWidth / 0.75),
+   so vw-based padding-left shifts text too far left. Push it right. */
+html.non-retina .hero-text-main {
+  padding-left: 54vw !important;
+}
+
+/* Quote text - ensure visible on shorter non-retina viewports */
+html.non-retina .qoute-text {
+  margin-top: 12% !important;
+}
+
+/* ---- Casefile Page ----
+   The casefile uses position:fixed canvases for the dark mask overlay.
+   zoom:0.75 misaligns canvas coordinates with the visible viewport,
+   leaving the right side of the casefile image uncovered.
+   Fix: counter-scale the entire casefile wrapper back to 1.0 so
+   canvases render at true viewport size. */
+html.non-retina .about-casefile-wrapper {
+  zoom: 1.3333 !important;
+}
+
+/* Casefile innovation text - shift right with equal padding */
+html.non-retina .about-innovation-narrative {
+  padding-left: 12vw !important;
+  padding-right: 12vw !important;
+}

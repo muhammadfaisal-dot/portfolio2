@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      // Redirect legacy hash URLs (e.g., #/about -> /about) before React loads
+      (function() {
+        var hash = window.location.hash;
+        if (hash && hash.indexOf('#/') === 0) {
+          var path = hash.substring(1);
+          window.location.replace(window.location.origin + path);
+        }
+      })();
+      // Detect non-Retina screens and add scaling class
+      // Mac Retina: dpr >= 2, everything looks crisp at smaller physical size
+      // Non-Retina 1080p: dpr = 1, same CSS pixels but physically larger on screen
+      (function() {
+        var dpr = window.devicePixelRatio || 1;
+        if (dpr < 1.5) {
+          document.documentElement.classList.add('non-retina');
+        }
+      })();
+    </script>
+    <link rel="shortcut icon" href="/assets/img/faisal-logo.png" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Faisal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sue+Ellen+Francisco&family=Space+Grotesk:wght@300;400;500;600;700&family=Dancing+Script:wght@400..700&family=Waterfall&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

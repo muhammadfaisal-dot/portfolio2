@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How I found Innovation? - Faisal</title>
+  <link rel="shortcut icon" href="assets/img/faisal-logo.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="assets/Js/header.js"></script>
+  <style>
+    body {
+      overflow-x: hidden;
+      background: #000;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.03);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      isolation: isolate;
+      transform: translateZ(0);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+    .innovation-story-page {
+      min-height: 100vh;
+      position: relative;
+      padding: 6rem 2rem 4rem;
+    }
+    .innovation-story-matchstick {
+      position: fixed;
+      left: 2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      width: 180px;
+      height: 14px;
+      background: linear-gradient(to right, #e8c694 0%, #d4a768 100%);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+    }
+    .innovation-story-match-head {
+      width: 20px;
+      height: 18px;
+      background: radial-gradient(circle at 40% 40%, #ff5555, #8a0000);
+      border-radius: 50% 100% 100% 50%;
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .innovation-story-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 0;
+      position: relative;
+      z-index: 20;
+    }
+    .innovation-story-casefile { margin-bottom: 2.5rem; max-width: 100%; }
+    .innovation-story-casefile-img {
+      width: 100%;
+      max-width: min(900px, 85vw);
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .innovation-story-title {
+      font-size: 5rem;
+      font-weight: 700;
+      margin-top: 3rem;
+      margin-bottom: 5rem;
+      margin-left: 0;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .innovation-story-body p {
+      font-size: 1.35rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .innovation-story-break {
+      margin-bottom: 2.5rem !important;
+    }
+    .innovation-story-no-space-above {
+      margin-top: -1rem !important;
+    }
+    .innovation-story-tight {
+      margin-top: -0.5rem !important;
+    }
+    .innovation-story-highlight {
+      color: #3B82F6 !important;
+      font-weight: 500;
+    }
+    .innovation-story-highlight-center {
+      text-align: center;
+    }
+    .innovation-story-block {
+      max-width: 95%;
+      margin: 1.5rem 0 !important;
+      line-height: 1.6 !important;
+    }
+    .innovation-story-cta p {
+      color: #3B82F6;
+      font-size: 1.9rem;
+      line-height: 1.5;
+      margin: 0.25rem 0;
+    }
+    .innovation-story-cta {
+      margin-top: 2.5rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .innovation-story-career {
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .innovation-story-vision {
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+    .innovation-story-vision p {
+      color: #3B82F6;
+      font-size: 1.9rem;
+      line-height: 1.5;
+      margin: 0.25rem 0;
+    }
+    .innovation-story-fair {
+      margin-top: 8rem;
+      margin-bottom: 8rem;
+      text-align: center;
+    }
+    .innovation-story-fair p {
+      color: #3B82F6;
+      font-size: 2.8rem;
+      line-height: 1.5;
+      margin: 0.25rem 0;
+    }
+    .innovation-story-btn-wrap {
+      text-align: center;
+      margin-bottom: 8rem;
+    }
+    .innovation-story-btn {
+      display: inline-block;
+      background: #fff;
+      color: #0092FD;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+    .innovation-story-btn:hover {
+      box-shadow: 0 0 18px 4px rgba(0, 146, 253, 0.55);
+      transform: translateY(-1px);
+    }
+    .innovation-story-btn:active {
+      transform: scale(0.95);
+    }
+    .innovation-story-philosophy {
+      font-size: 4.75rem;
+      font-weight: 500;
+      color: #212121;
+      opacity: 1;
+      line-height: 1.3;
+      margin: 2rem 0 0;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .innovation-story-matchstick { left: 1rem; width: 120px; height: 12px; }
+      .innovation-story-content { padding-left: 0; }
+    }
+    @media (min-width: 2560px) {
+      .innovation-story-page {
+        max-width: 2400px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 6rem 4rem 4rem;
+      }
+      .innovation-story-content {
+        max-width: 2200px;
+      }
+      .innovation-story-casefile {
+        margin-bottom: 1rem !important;
+      }
+      .innovation-story-casefile-img {
+        max-width: min(1500px, 75vw);
+      }
+      .innovation-story-matchstick {
+        width: 340px;
+        height: 22px;
+      }
+      .innovation-story-match-head {
+        width: 30px;
+        height: 28px;
+      }
+      .innovation-story-title {
+        font-size: 9rem;
+        margin-left: 0;
+        margin-top: 1rem !important;
+        text-align: center !important;
+      }
+      .innovation-story-body p {
+        font-size: 2rem;
+      }
+      .innovation-story-cta p,
+      .innovation-story-vision p {
+        font-size: 2.5rem;
+      }
+      .innovation-story-career {
+        font-size: 2rem;
+      }
+      .innovation-story-fair p {
+        font-size: 3.5rem;
+      }
+      .innovation-story-btn {
+        font-size: 1.25rem;
+        padding: 1.125rem 2.75rem;
+        min-width: 360px;
+      }
+      .innovation-story-philosophy {
+        font-size: 6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="innovation-story-page">
+    <div class="innovation-story-matchstick" aria-hidden="true">
+      <div class="innovation-story-match-head"></div>
+    </div>
+
+    <article class="innovation-story-content">
+      <div class="innovation-story-casefile">
+        <img src="assets/img/casefile.png" alt="Case file" class="innovation-story-casefile-img" />
+      </div>
+
+      <h1 class="innovation-story-title">How I found Innovation?</h1>
+
+      <div class="innovation-story-body">
+        <p>I studied Business Administration.</p>
+        <p>But I was never just a business student.</p>
+        <p>While others were optimizing models, I was drawing characters, sketching faces, and visualizing ideas. Not as art for art's sake—but as a way to think.</p>
+        <p class="innovation-story-highlight innovation-story-highlight-center">For me, creativity was never decoration.</p>
+        <p>It was the instinct to see connections early, to imagine what doesn't exist yet, and to make sense of chaos before it becomes obvious to everyone else.</p>
+        <p class="innovation-story-tight">Then came a hackathon at the State Bank of Pakistan.</p>
+        <p>I didn't just build what was required.<br>I designed what could be. Something extra.<br>Something clearer. Something human.</p>
+        <p class="innovation-story-highlight innovation-story-highlight-center">It won.</p>
+        <p>More importantly, a leader noticed—not the output, but the thinking behind it. He asked a simple question:</p>
+        <p class="innovation-story-highlight innovation-story-highlight-center">&ldquo;Do you want to learn design thinking?&rdquo;</p>
+        <p>That question changed everything.</p>
+        <p class="innovation-story-break innovation-story-no-space-above">I learned design thinking, not as a framework—but as a discipline.<br>Soon after, I helped build an innovation lab in the financial sector.</p>
+        <p class="innovation-story-break">I worked on service design.<br>I observed systems.<br>I saw how decisions are made—and where they break.</p>
+        <p>Over time, something clicked.<br>Innovation isn't creativity. And it isn't business.</p>
+      </div>
+
+      <div class="innovation-story-cta">
+        <p>Innovation is what happens when creativity meets constraints, when ideas<br>survive execution, and when design, business, and human behavior align.</p>
+      </div>
+
+      <p class="innovation-story-career innovation-story-break">I didn't switch careers.<br>I merged them.</p>
+
+      <div class="innovation-story-vision">
+        <p>Creativity gave me vision.<br>Business gave me structure.<br>Design gave me method.</p>
+      </div>
+
+      <p class="innovation-story-career">Innovation became the space where all three could finally work together.</p>
+
+      <div class="innovation-story-fair">
+        <p>Don't feel like reading all that?<br>Fair. I tell this story better in person.</p>
+      </div>
+
+      <div class="innovation-story-btn-wrap">
+        <a href="contact.html" class="innovation-story-btn">PROCEED TO CONTACT</a>
+      </div>
+
+      <p class="innovation-story-philosophy">
+        Anyone can design ideas.<br>Few design outcomes.
+      </p>
+    </article>
+
+    <footer class="bg-black text-white py-12 mt-16">
+      <div class="px-6 md:px-12">
+        <div class="w-full h-[1px] bg-gray-800 mb-10"></div>
+      </div>
+      <p class="text-center text-xl">powered by faisal — thinking in systems.</p>
+    </footer>
+  </section>
+</body>
+</html>

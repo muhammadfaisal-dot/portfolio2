@@ -1,0 +1,555 @@
+/*
+  Tablet responsive styles.
+  Covers all common tablet viewports:
+  - iPad Mini:        768×1024
+  - iPad Air/iPad:    820×1180
+  - iPad Pro 11":     834×1194
+  - iPad Pro 12.9":   1024×1366
+  - Android tablets:  800×1280, 962×601
+  - Samsung Galaxy:   800×1280
+
+  Breakpoints:
+  - 768px–1024px  → standard tablets (portrait)
+  - 1024px–1199px → large tablets / iPad Pro portrait
+  - Landscape handled by existing desktop styles (>1024px wide)
+*/
+
+/* ============================================================
+   SMALL TABLETS (768px – 1023px) — iPad Mini, iPad Air portrait
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  /* ---- Navbar ---- */
+  header nav.glass-nav {
+    max-width: 420px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  header nav.glass-nav ul {
+    gap: 12px;
+  }
+
+  /* ---- Homepage Hero ---- */
+  .hero-text-main {
+    padding-left: 38vw !important;
+    margin-top: 5% !important;
+  }
+  .hero-faisal-img {
+    padding-right: 15vw !important;
+    transform: translateX(-3rem) scale(0.85) !important;
+  }
+  .hero-bg-icon {
+    transform: translate(-8rem, -8rem) scale(0.8) !important;
+  }
+  .hero-text h3 {
+    font-size: clamp(0.85rem, 2vw, 1.4rem) !important;
+  }
+  .hero-text h2 {
+    font-size: clamp(1.1rem, 3.5vw, 2.5rem) !important;
+  }
+  .hero-text .primary-cta-btn {
+    font-size: 0.6rem !important;
+    padding: 0.5rem 1rem !important;
+  }
+  .qoute-text {
+    margin-top: 18% !important;
+  }
+  .quote-text-fluid {
+    font-size: clamp(0.75rem, 1.6vw, 1.1rem) !important;
+  }
+  .quote-author-fluid {
+    font-size: clamp(0.6rem, 1vw, 0.85rem) !important;
+  }
+  .qoute-text img {
+    width: 2rem !important;
+    height: 2rem !important;
+  }
+
+  /* ---- Skills Pills ---- */
+  #pills-section .pills-canvas-container {
+    height: 300px !important;
+  }
+  #pills-section .pills-canvas-container h1 {
+    font-size: 1.5rem !important;
+  }
+  #pills-section .pills-canvas-container p {
+    font-size: 0.75rem !important;
+  }
+
+  /* ---- Featured Projects ---- */
+  #featured-projects {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    height: auto !important;
+    min-height: 90vh;
+  }
+  #featured-projects .featured-projects-header h2 {
+    font-size: 1.5rem !important;
+  }
+  #featured-projects #tab-container {
+    gap: 10px !important;
+    flex-wrap: nowrap;
+  }
+  #featured-projects #tab-container .tab-btn {
+    font-size: 8px !important;
+  }
+  #featured-projects #tab-container a {
+    font-size: 9px !important;
+  }
+  #featured-projects .featured-projects-content {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  #featured-projects #text-content h3 {
+    font-size: 1.75rem !important;
+    white-space: normal !important;
+  }
+  #featured-projects #text-content p {
+    font-size: 0.8rem !important;
+  }
+  #featured-projects .featured-projects-image-container {
+    height: 280px !important;
+  }
+
+  /* ---- Innovation Section ---- */
+  #innovation-section #text-target h1,
+  #innovation-section #magnifier h1 {
+    font-size: 1.75rem !important;
+    max-width: 90vw !important;
+  }
+  #innovation-section .innovation-creativity-block {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    margin-top: 3rem !important;
+  }
+  #innovation-section .innovation-creativity-block h3 {
+    font-size: 1.5rem !important;
+  }
+  #innovation-section .innovation-creativity-block p {
+    font-size: 0.85rem !important;
+  }
+
+  /* ---- Card Deck ---- */
+  #card-deck-section .max-w-6xl {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  #card-deck-section #deckImg {
+    max-width: 300px !important;
+  }
+  #card-deck-section #cardContainer {
+    width: 16rem !important;
+  }
+
+  /* ---- Resume Page ---- */
+  #resume-hero {
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    gap: 2rem !important;
+  }
+  #resume-hero .pop-out-card {
+    width: 240px !important;
+  }
+  #resume-hero .faisal-image {
+    width: 180px !important;
+  }
+  #resume-hero .resume-hero-intro {
+    width: 100% !important;
+    text-align: center !important;
+    transform: none !important;
+    margin-top: 1rem !important;
+  }
+  #resume-hero .resume-hero-title {
+    font-size: 1.5rem !important;
+    line-height: 1.4 !important;
+  }
+  #resume-hero .resume-hero-subtitle {
+    font-size: 1.1rem !important;
+  }
+  #resume-hero .resume-hero-logos {
+    justify-content: center !important;
+  }
+  #resume-hero .resume-logo-item {
+    width: 5rem !important;
+    height: 5rem !important;
+  }
+  #resume-hero .content-overlay h1 {
+    font-size: 1.75rem !important;
+  }
+  #resume-hero .content-overlay .resume-hero-subtitle-text {
+    font-size: 0.85rem !important;
+  }
+  #resume-hero .content-overlay button {
+    font-size: 9px !important;
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  /* Resume Journey */
+  #resume-journey .journey-step {
+    grid-template-columns: 60px 40px 100px 1fr !important;
+    padding-left: 0 !important;
+  }
+  #resume-journey .road-container-left {
+    left: 100px !important;
+  }
+  #resume-journey #car {
+    left: 100px !important;
+  }
+  #resume-journey .content-card {
+    max-width: 100% !important;
+    min-width: auto !important;
+  }
+
+  /* Resume Education */
+  #resume-education .grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ---- Projects Page ---- */
+  #projects-page {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  #projects-page section h1 {
+    font-size: 2.5rem !important;
+  }
+  #projects-page section p.text-white {
+    font-size: 0.9rem !important;
+  }
+  #projects-page .grid {
+    grid-template-columns: 1fr !important;
+  }
+  #projects-page .premium-card.featured-project-card {
+    grid-column: span 1 !important;
+  }
+
+  /* ---- Contact Page ---- */
+  #contact-page {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  #contact-page section h1:first-of-type {
+    font-size: 2.5rem !important;
+  }
+  #contact-page header h1 {
+    font-size: 2.5rem !important;
+    margin-bottom: 4rem !important;
+  }
+  #contact-page header p {
+    font-size: 1.1rem !important;
+  }
+  #contact-page a.text-3xl {
+    font-size: 1.1rem !important;
+  }
+  #contact-page .contact-glass-text,
+  #contact-page .contact-momentum-text {
+    font-size: 2rem !important;
+  }
+  #contact-page h3.text-3xl {
+    font-size: 1.5rem !important;
+  }
+  #contact-page ul li {
+    font-size: 1rem !important;
+  }
+  #contact-page section p.text-white {
+    font-size: 1rem !important;
+  }
+
+  /* ---- About / Casefile Page ---- */
+  .about-case-wrap {
+    width: min(800px, 55vw) !important;
+  }
+  .about-scene {
+    padding-right: clamp(30px, 4vw, 80px) !important;
+  }
+  .about-instructions {
+    font-size: 12px !important;
+    left: clamp(20px, 4vw, 60px) !important;
+  }
+  .about-fuel-ui {
+    left: clamp(20px, 4vw, 60px) !important;
+    font-size: 12px !important;
+  }
+  .about-striker {
+    left: clamp(20px, 4vw, 60px) !important;
+    width: 180px !important;
+    height: 50px !important;
+  }
+  .about-strike-label {
+    left: clamp(20px, 4vw, 60px) !important;
+    font-size: 12px !important;
+  }
+  .about-matchstick {
+    left: clamp(20px, 4vw, 60px) !important;
+    width: 180px !important;
+  }
+  .about-innovation-heading {
+    font-size: 2.5rem !important;
+  }
+  .about-innovation-narrative {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  .about-innovation-narrative p {
+    font-size: 0.9rem !important;
+  }
+  .about-innovation-cta p {
+    font-size: 1.25rem !important;
+  }
+  .about-innovation-philosophy {
+    font-size: 1.5rem !important;
+  }
+
+  /* ---- Tools Orbit ---- */
+  #trigger-section .orbit-sticky-wrapper {
+    height: 50vh !important;
+  }
+  #trigger-section #orbit-svg {
+    width: 500px !important;
+    height: 500px !important;
+  }
+  #trigger-section .tools-orbit-header h1 {
+    font-size: 1.5rem !important;
+  }
+
+  /* ---- Innovation Story Page ---- */
+  #innovation-story-page {
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+  .innovation-story-casefile-wrap {
+    min-height: 60vh !important;
+  }
+  #innovation-story-page .innovation-story-casefile-wrap .about-case-wrap {
+    width: min(600px, 50vw) !important;
+  }
+  .innovation-story-content {
+    max-width: 95vw !important;
+    margin-top: 4rem !important;
+  }
+  .innovation-story-title {
+    font-size: 2rem !important;
+  }
+  .innovation-story-body p {
+    font-size: 0.9rem !important;
+  }
+  .innovation-story-cta p,
+  .innovation-story-vision p {
+    font-size: 1rem !important;
+  }
+  .innovation-story-fair p {
+    font-size: 1.25rem !important;
+  }
+  .innovation-story-philosophy {
+    font-size: 1.5rem !important;
+  }
+
+  /* ---- InnovatorBot ---- */
+  #innovator-bot,
+  .chotu-bot-wrap {
+    width: 80px !important;
+    height: 80px !important;
+    bottom: 20px !important;
+    right: 20px !important;
+  }
+  .hover-me-text {
+    font-size: 0.65rem !important;
+    bottom: 90px !important;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+  footer p {
+    font-size: 0.75rem !important;
+  }
+}
+
+/* ============================================================
+   LARGE TABLETS (1024px – 1199px) — iPad Pro portrait
+   ============================================================ */
+@media (min-width: 1024px) and (max-width: 1199px) {
+
+  /* ---- Homepage Hero ---- */
+  .hero-text-main {
+    padding-left: 40vw !important;
+  }
+  .hero-faisal-img {
+    padding-right: 20vw !important;
+    transform: translateX(-5rem) scale(0.9) !important;
+  }
+  .hero-text h3 {
+    font-size: clamp(0.9rem, 1.6vw, 1.5rem) !important;
+  }
+  .hero-text h2 {
+    font-size: clamp(1.2rem, 3vw, 3rem) !important;
+  }
+  .qoute-text {
+    margin-top: 22% !important;
+  }
+
+  /* ---- Featured Projects ---- */
+  #featured-projects {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+  #featured-projects .featured-projects-content {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  #featured-projects #text-content h3 {
+    font-size: 1.75rem !important;
+    white-space: normal !important;
+  }
+
+  /* ---- Innovation Section ---- */
+  #innovation-section #text-target h1,
+  #innovation-section #magnifier h1 {
+    font-size: 2.25rem !important;
+  }
+  #innovation-section .innovation-creativity-block {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+
+  /* ---- Resume Page ---- */
+  #resume-hero .resume-hero-title {
+    font-size: 1.75rem !important;
+  }
+  #resume-hero .resume-hero-subtitle {
+    font-size: 1.25rem !important;
+  }
+
+  /* ---- Contact Page ---- */
+  #contact-page section h1:first-of-type {
+    font-size: 3.5rem !important;
+  }
+  #contact-page header h1 {
+    font-size: 3.5rem !important;
+  }
+  #contact-page a.text-3xl {
+    font-size: 1.5rem !important;
+  }
+  #contact-page .contact-glass-text,
+  #contact-page .contact-momentum-text {
+    font-size: 2.5rem !important;
+  }
+
+  /* ---- About / Casefile ---- */
+  .about-innovation-heading {
+    font-size: 3rem !important;
+  }
+  .about-innovation-narrative p {
+    font-size: 1rem !important;
+  }
+  .about-innovation-cta p {
+    font-size: 1.5rem !important;
+  }
+
+  /* ---- Tools Orbit ---- */
+  #trigger-section #orbit-svg {
+    width: 650px !important;
+    height: 650px !important;
+  }
+
+  /* ---- Innovation Story Page ---- */
+  .innovation-story-title {
+    font-size: 2.5rem !important;
+  }
+  .innovation-story-body p {
+    font-size: 1rem !important;
+  }
+}
+
+/* ============================================================
+   TABLET PORTRAIT ORIENTATION — force single-column layouts
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+
+  /* Hero stacks vertically in portrait */
+  .hero-text-main {
+    padding-left: 5vw !important;
+    padding-right: 5vw !important;
+    margin-top: 50vh !important;
+  }
+  .hero-faisal-img {
+    position: absolute !important;
+    top: 10vh !important;
+    left: 50% !important;
+    transform: translateX(-50%) scale(0.7) !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+  .hero-text {
+    transform: translateY(0) !important;
+  }
+  .hero-text h3 {
+    font-size: 1.1rem !important;
+    white-space: normal !important;
+  }
+  .hero-text h2 {
+    font-size: 1.8rem !important;
+    white-space: normal !important;
+  }
+  .hero-text .primary-cta-btn {
+    font-size: 0.7rem !important;
+    padding: 0.6rem 1.2rem !important;
+  }
+  .qoute-text {
+    margin-top: 2rem !important;
+  }
+  .quote-text-fluid {
+    font-size: 1rem !important;
+  }
+
+  /* Featured projects - full width single column */
+  #featured-projects .featured-projects-content {
+    grid-template-columns: 1fr !important;
+  }
+  #featured-projects .featured-projects-image-container {
+    height: 300px !important;
+  }
+
+  /* Resume hero stacks vertically */
+  #resume-hero {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+  #resume-hero > div:first-child {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   TOUCH DEVICE ADJUSTMENTS — disable hover-dependent interactions
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Ensure cards don't need hover to show content */
+  #projects-page .premium-card .projects-card-image {
+    opacity: 0.6 !important;
+  }
+
+  /* Make innovation magnifier text visible without hover */
+  #innovation-section #text-target {
+    cursor: default;
+  }
+
+  /* Reduce InnovatorBot size on touch devices */
+  #innovator-bot,
+  .chotu-bot-wrap {
+    width: 70px !important;
+    height: 70px !important;
+    bottom: 15px !important;
+    right: 15px !important;
+  }
+  .hover-me-text {
+    font-size: 0.6rem !important;
+    bottom: 80px !important;
+  }
+}

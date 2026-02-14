@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Digitalization - Faisal</title>
+    <link rel="shortcut icon" href="assets/img/faisal-logo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#0092FD',
+                        dark: '#050505',
+                    },
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #050505; color: #ffffff; -webkit-font-smoothing: antialiased; }
+        .glass {  border: 1px solid rgba(255, 255, 255, 0.08); }
+        .method-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent); flex-grow: 1; }
+        img { max-width: 100%; height: auto; object-fit: cover; }
+        .glass-nav { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); }
+         #portfolio-container {
+      width: 80%;
+      max-width: 1200px;
+      border: 1px solid #222;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+      background: #000;
+    }
+
+    #game-section {
+      position: relative;
+      width: 100%;
+      height: 70vh;
+      background: #000;
+      cursor: pointer;
+    }
+
+    canvas { display: block; filter: contrast(1.2) grayscale(1); width: 100%; height: 100%; }
+
+    /* Updated Modern Popup with Left Entrance */
+    #bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px); 
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 10px; 
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      pointer-events: none;
+      z-index: 1000;
+      white-space: nowrap;
+      
+      /* Start from Left & Rotated */
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-40px) translateY(10px) rotate(-15deg) scale(0.6);
+      transition: 
+        opacity 0.3s ease-out, 
+        transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); /* Ultra smooth ease out */
+    }
+
+    /* Active State - Slips into place */
+    #bubble.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    }
+
+    .instructions {
+      height: 5vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080808;
+      color: #444;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-top: 1px solid #1a1a1a;
+    }
+    
+    .key-hint { color: #0092FD; margin: 0 5px; font-weight: bold; border: 1px solid #333; padding: 1px 6px; border-radius: 3px; }
+    </style>
+</head>
+<body >
+
+
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[50%] h-[30%] bg-brand/10 blur-[120px] -z-10"></div>
+
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto px-6 lg:px-0 pb-24">
+        
+        <header class="mt-20 pt-24 pb-12 text-center animate__animated animate__fadeIn">
+            <h1 class="text-3xl md:text-5xl 2xl:text-6xl font-bold mb-3">
+                Banking Digitalization
+            </h1>
+            <p class="text-brand text-[26px] font-bold">
+                Citizen Migration to Digital Banking
+            </p>
+        </header>
+
+        <section class="mb-20 max-w-5xl   2xl:max-w-7xl mx-auto animate__animated animate__fadeInUp">
+            <div class="rounded-2xl overflow-hidden border border-white/10 bg-dark group">
+                <img src="assets/img/bank.png" alt="Digital Model Dashboard" class="w-full h-full opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+        </section>
+        
+                <section class="max-w-5xl  2xl:max-w-7xl mx-auto flex flex-col md:flex-row gap-12 items-stretch mb-1">
+            <div class="flex-1 animate__animated animate__fadeInLeft">
+                <h3 class="text-2xl md:text-3xl 2xl:text-4xl    font-bold mb-5 flex items-center">
+                     Overview
+                </h3>
+                <p class="text-white text-sm 2xl:text-xl  md:text-base leading-[1.8] max-w-4xl">
+                    A nationwide innovation and digital transformation initiative for United Bank Limited (UBL) and State Bank of Pakistan. The goal was to migrate citizens from conventional bill payment to digital and introducing RAAST payment to do digital inclusion.
+                </p>
+            </div>
+
+            <div class="w-full max-w-xs glass p-6 rounded-xl flex flex-col justify-between animate__animated animate__fadeInRight">
+                <div class="space-y-2">
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Client</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">United Bank Limited</span>
+                    </div>
+                    <div class="h-[1px] bg-white/5"></div>
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Year</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">2023</span>
+                    </div>
+                    <div class="h-[1px] bg-white/5"></div>
+                    <div>
+                        <span class="block text-[11px] 2xl:text-[14px]  text-white mb-0.5">Role</span>
+                        <span class="text-[13px] 2xl:text-[16px] font-semibold">Innovation Designer</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-5xl  2xl:max-w-7xl mx-auto 2xl:mt-10 mb-10 animate__animated animate__fadeInLeft" style="animation-delay: 0.2s;">
+            <div class="max-w-5xl  2xl:max-w-7xl">
+                <h2 class="text-2xl md:text-3xl 2xl:text-4xl  font-bold  mb-5 flex items-center">
+                     The Challenge
+                </h2>
+                <p class="text-white text-sm 2xl:text-xl md:text-base leading-[1.8]">
+                    Despite growing digital adoption in the region, most transactions still happen inside branches, and it increases the cost for the bank.
+                </p>
+            </div>
+        </section>
+
+        <section>
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto space-y-4 mt-20">
+        <h2 class="text-2xl md:text-3xl 2xl:text-4xl font-bold text-white">Defining the Problem</h2>
+        <p class="text-gray-400 text-sm md:text-base 2xl:text-xl">UBL handles a substantial share of Pakistan’s PKR 3.5 trillion bill payment market.
+Despite this:</p>
+        
+        <ul class="space-y-4 pl-2 pt-2">
+            <li class="flex items-center text-white text-sm md:text-base 2xl:text-xl group">
+                <span class="w-2 h-2 rounded-full border border-brand mr-4 group-hover:bg-brand transition-colors"></span>
+                Less than  <span class="text-brand pl-2 pr-2"> 10% </span> of payments are digital
+            </li>
+            <li class="flex items-center text-white text-sm md:text-base 2xl:text-xl group">
+                <span class="w-2 h-2 rounded-full border border-brand mr-4 group-hover:bg-brand transition-colors"></span>
+                The rest are made through branches, costing millions every year
+            </li>
+        </ul>
+    </div>
+    <div class="max-w-7xl mx-auto overflow-hidden p-2 mt-10">
+                <img src="assets/img/define.svg" alt="" class="w-full opacity-80 transition-all duration-700">
+            </div>
+</section>
+
+    </div>
+
+
+<section class=" px-6 font-['Space_Grotesk']">
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto space-y-8">
+        <h2 class="text-2xl md:text-5xl 2xl:text-6xl font-bold text-center text-white">Why it <span class="text-brand">Matters</span></h2>
+        <div class="glass rounded-xl p-8  border border-white/10 relative overflow-hidden flex flex-col md:flex-row justify-around items-center text-center gap-12">
+            
+            <div class="absolute inset-0 bg-brand/5 blur-[100px] -z-10"></div>
+
+            <div class="space-y-4">
+                <p class="text-gray-400 text-xs md:text-sm  font-bold">Cost of Transaction in Branches</p>
+                <div class="text-5xl md:text-7xl font-bold text-brand flex items-center justify-center">
+                    <span class="counter" data-target="170">0</span>
+                    <span class="ml-2 leading-none">PKR</span>
+                </div>
+            </div>
+
+            <div class="hidden md:block w-[1px] h-24 bg-white/10"></div>
+
+            <div class="space-y-4">
+                <p class="text-gray-400 text-xs md:text-sm font-bold">Cost of Transaction on Digital</p>
+                <div class="text-5xl md:text-7xl font-bold text-brand flex items-center justify-center">
+                    <span class="counter" data-target="2">0</span>
+                    <span class="ml-2 leading-none">PKR</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-10 w-full flex flex-col items-center justify-center  py-4 px-8 space-y-2">
+    <div class="max-w-5xl   2xl:max-w-7xl mx-auto ">
+        <h2 class="text-2xl md:text-2xl font-light text-center text-white ">If we migrate <span class="text-brand">80%</span> of bill payments from branches to <br> digital, we can potentially save PKR <span class="text-brand">1500 M</span> per year.</h2>
+
+    </div>
+    
+    
+        
+        <div class="max-w-6xl 2xl:max-w-7xl mx-auto px-8">
+            
+                <img src="assets/img/table.svg" alt="Table">
+            
+        </div>
+    </div>
+</section>
+        <section class="max-w-5xl   2xl:max-w-7xl mx-auto flex flex-col items-center justify-center animate__animated animate__fadeInLeft " style="animation-delay: 0.2s;" >
+            <div class="max-w-5xl   2xl:max-w-7xl">
+                <h2 class="text-2xl md:text-3xl 2xl:text-4xl font-bold mb-5 flex items-center">
+                     Understanding the Customers
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base 2xl:text-xl leading-[1.8]">
+                    Through branch visits, interviews, and field research across 25 branches, I identified five major audience segments walking into branches:
+                </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 w-full py-6">
+    <div class="w-1/5 flex justify-center">
+        <img src="assets/img/c1.png" class=" object-contain" alt="Customer 1">
+    </div>
+    <div class="w-1/5 flex justify-center">
+        <img src="assets/img/c2.png" class="object-contain" alt="Customer 2">
+    </div>
+    <div class="w-1/5 flex justify-center">
+        <img src="assets/img/c3.png" class="object-contain" alt="Customer 3">
+    </div>
+    <div class="w-1/5 flex justify-center">
+        <img src="assets/img/c4.png" class="object-contain" alt="Customer 4">
+    </div>
+    <div class="w-1/5 flex justify-center">
+        <img src="assets/img/c5.png" class="object-contain" alt="Customer 5">
+    </div>
+</div>
+
+
+        </section>
+
+    <section class="max-w-5xl   2xl:max-w-7xl mx-auto text-center mt-20 animate__animated animate__fadeInDown">
+        <h1 style=" line-height: 60px;" class=" text-5xl 2xl:text-6xl font-bold mb-6">
+            How might we provide <span class="text-brand ">alternatives</span> 
+            and increase <span class="text-brand">Trust</span> in digital bill payments <span class="text-brand">✦</span>
+        </h1>
+    </section>
+<section class=" py-16 px-4 font-['Space_Grotesk'] text-white h-auto overflow-visible">
+    <div class="max-w-4xl mx-auto text-center">
+        
+        <h2 class="text-[#0092FD] font-bold text-sm md:text-base 2xl:text-xl mb-6 ">
+            Click on the persona to see the proposed solutions!
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-2 items-start justify-items-center">
+            
+            <div class="flex flex-col items-center w-full">
+                <button onclick="toggleBox(1)" id="btn-1" class="persona-btn group outline-none transition-transform mb-4">
+                    <div class="w-20 h-20 md:w-40 md:h-40 rounded-full overflow-hidden  transition-all duration-500 opacity-30 group-[.active]:opacity-100  group-">
+                        <img src="assets/img/persona1.png" class="w-full h-full object-cover grayscale group-[.active]:grayscale-0 transition-all brightness-90 group-[.active]:brightness-100" alt="Anwar">
+                    </div>
+                </button>
+                <div id="box-1" class="ml-40 solution-box hidden w-fit  bg-[#0b0b0b] rounded-xl p-4 text-left shadow-xl border border-brand">
+                    <ul class="space-y-2 text-[12px] md:text-sm text-gray-200 whitespace-nowrap">
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Greeter/Digital advisors with a defined journey</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Wallet account campaign</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> CDM bill payment</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> WhatsApp bill payment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center w-full">
+                <button onclick="toggleBox(2)" id="btn-2" class="persona-btn group outline-none transition-transform mb-4">
+                    <div class="w-20 h-20 md:w-40 md:h-40 rounded-full overflow-hidden  transition-all duration-500 opacity-30 group-[.active]:opacity-100  group-">
+                        <img src="assets/img/persona2.png" class="w-full h-full object-cover grayscale group-[.active]:grayscale-0 transition-all" alt="Zubair">
+                    </div>
+                </button>
+                <div id="box-2" class="solution-box hidden w-fit  bg-[#0b0b0b] rounded-xl p-4 text-left shadow-xl border border-brand">
+                    <ul class="space-y-2 text-[12px] md:text-sm text-gray-200 whitespace-nowrap">
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Greeter/Digital advisors with a defined journey</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> App bill payment journey enhancement</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Dual Communication from bank and utility firm</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center w-full">
+                <button onclick="toggleBox(3)" id="btn-3" class="persona-btn group outline-none transition-transform mb-4">
+                    <div class="w-20 h-20 md:w-40 md:h-40 rounded-full overflow-hidden  transition-all duration-500 opacity-30 group-[.active]:opacity-100  group-">
+                        <img src="assets/img/persona3.png" class="w-full h-full object-cover grayscale group-[.active]:grayscale-0 transition-all" alt="Kashif">
+                    </div>
+                </button>
+                <div id="box-3" class="solution-box hidden w-fit  bg-[#0b0b0b] rounded-xl p-4 text-left shadow-xl border border-brand">
+                    <ul class="space-y-2 text-[12px] md:text-sm text-gray-200 whitespace-nowrap">
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Greeter/Digital advisors with a defined journey</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Outside app bill payment</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> CDM bill payment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center w-full">
+                <button onclick="toggleBox(4)" id="btn-4" class="persona-btn group outline-none transition-transform mb-4">
+                    <div class="w-20 h-20 md:w-40 md:h-40 rounded-full overflow-hidden  transition-all duration-500 opacity-30 group-[.active]:opacity-100  group-">
+                        <img src="assets/img/persona4.png" class="w-full h-full object-cover grayscale group-[.active]:grayscale-0 transition-all" alt="Mehreen">
+                    </div>
+                </button>
+                <div id="box-4" class="solution-box hidden w-fit  bg-[#0b0b0b] rounded-xl p-4 text-left shadow-xl border border-brand">
+                    <ul class="space-y-2 text-[12px] md:text-sm text-gray-200 whitespace-nowrap">
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Greeter/Digital advisors with a defined journey</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> App bill payment journey enhancement</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Dual Communication from bank and utility firm</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> WhatsApp bill payment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center w-full">
+                <button onclick="toggleBox(5)" id="btn-5" class="persona-btn group outline-none transition-transform mb-4">
+                    <div class="w-20 h-20 md:w-40 md:h-40 rounded-full overflow-hidden  transition-all duration-500 opacity-30 group-[.active]:opacity-100  group-">
+                        <img src="assets/img/persona5.png" class="w-full h-full object-cover grayscale group-[.active]:grayscale-0 transition-all" alt="Adil">
+                    </div>
+                </button>
+                <div id="box-5" class="solution-box hidden w-fit  bg-[#0b0b0b] rounded-xl p-4 text-left shadow-xl border border-brand mr-40">
+                    <ul class="space-y-2 text-[12px] md:text-sm text-gray-200 whitespace-nowrap">
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Greeter/Digital advisors with a defined journey</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Business banking campaign</li>
+                        <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 border-2 border-[#0092FD] rounded-full flex-shrink-0"></span> Outside app bill payment</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+    function toggleBox(id) {
+        const targetBox = document.getElementById('box-' + id);
+        const targetBtn = document.getElementById('btn-' + id);
+        const isHidden = targetBox.classList.contains('hidden');
+
+        // Sab reset karein
+        document.querySelectorAll('.solution-box').forEach(box => box.classList.add('hidden'));
+        document.querySelectorAll('.persona-btn').forEach(btn => btn.classList.remove('active'));
+
+        // Naya box kholen agar pehle se band tha
+        if (isHidden) {
+            targetBox.classList.remove('hidden');
+            targetBtn.classList.add('active');
+        }
+    }
+</script>
+
+ <section class="max-w-5xl   2xl:max-w-7xl mx-auto flex flex-col items-center justify-center animate__animated animate__fadeInLeft " style="animation-delay: 0.2s;" >
+            <div class="max-w-5xl   2xl:max-w-7xl">
+                <h2 class="text-2xl md:text-3xl 2xl:text-4xl font-bold mb-5 flex items-center">
+                     App Bill Payment Journey Enhancement
+                </h2>
+                <p class="text-gray-400 text-sm md:text-base 2xl:text-xl leading-[1.8]">
+                    I redesigned the entire digital journey to make it more simpler and quicker. From <span class="text-brand">adding a bar code scanner</span> to new <span class="text-brand">redesigned receipt</span> resulted in a shorter, cleaner, more trustworthy flow.
+                </p>
+            </div>
+            <div class="flex items-center justify-between gap-2 w-full py-6">
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob1.png" class=" object-contain" alt="UBL 1">
+    </div>
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob2.png" class="object-contain" alt="UBL 2">
+    </div>
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob3.png" class="object-contain" alt="UBL 3">
+    </div>
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob4.png" class="object-contain" alt="UBL 4">
+    </div>
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob5.png" class="object-contain" alt="UBL 5">
+    </div>
+    <div class="w-1/6 flex justify-center">
+        <img src="assets/img/ubl-mob6.png" class="object-contain" alt="UBL 6">
+    </div>
+</div>
+
+
+        </section>
+
+    <section class="max-w-5xl   2xl:max-w-7xl mx-auto mt-20  animate__animated animate__fadeInUp">
+        <div >
+            <h2 class="text-3xl 2xl:text-4xl font-bold mb-3">UBL BillPay - Pay Without Logging In</h2>
+            <p class="text-zinc-400">
+                (For Non-UBL & Lack of Option Personas)
+            </p>
+        </div>
+        
+        <div class="overflow-hidden p-4 flex items-center gap-10 justify-center ">
+            <img src="assets/img/ubl-1-flow.png" width="750px" alt="Process Flow" class="  rounded-xl opacity-80 group-hover:opacity-80 transition-opacity duration-500 object-contain">
+            <img src="assets/img/ubl-1.png" width="200px"  alt="Process Flow" class=" rounded-xl opacity-80 group-hover:opacity-100 transition-opacity duration-500 object-contain ">
+            
+        </div>
+    </section>
+
+
+
+</div>
+<section class="max-w-5xl   2xl:max-w-7xl mx-auto  py-12">
+    <h2 class="text-3xl 2xl:text-4xl font-bold text-white animate__animated animate__zoomIn">Defining Digital Advisor Journey</h2>
+     <div class="max-w-5xl   2xl:max-w-7xl">
+        <img src="assets/img/advisor-journey.svg" alt="">
+     </div>
+     <p class="text-xl">Multiple marketing campaigns were also run for enhanced and new products.</p>
+</section>
+
+<section class="max-w-5xl   2xl:max-w-7xl mx-auto mt-10">
+    <h2 class="text-3xl 2xl:text-4xl font-bold text-white mb-4 animate__animated animate__zoomIn">Impact</h2>
+    
+    <div class="text-left max-w-5xl   2xl:max-w-7xl mx-auto space-y-8 animate__animated animate__fadeInUp">
+        <p class="text-zinc-400 text-lg 2xl:text-xl leading-relaxed">
+            Total impact seen by August 2023:
+        </p>
+
+       <ul class="space-y-4 pl-2">
+    <li class="flex items-start text-white text-sm md:text-base 2xl:text-xl group">
+        <span class="w-2 h-2 rounded-full border border-brand mt-1.5 mr-4 group-hover:bg-brand transition-colors shrink-0"></span>
+        <span class="text-brand pr-2">
+            15% 
+        </span> increase in digital bill payments
+    </li>
+    <li class="flex items-start text-white text-sm md:text-base 2xl:text-xl group">
+        <span class="w-2 h-2 rounded-full border border-brand mt-1.5 mr-4 group-hover:bg-brand transition-colors shrink-0"></span>
+        <span class="text-brand pr-2">
+            22% 
+        </span>  decrease in branch bill payments
+    </li>
+    <li class="flex items-start text-white text-sm md:text-base 2xl:text-xl group">
+        <span class="w-2 h-2 rounded-full border border-brand mt-1.5 mr-4 group-hover:bg-brand transition-colors shrink-0"></span>
+        PKR<span class="text-brand pl-2 pr-2">
+            290 M 
+        </span> saved in a month 
+    </li>
+
+</ul>
+    </div>
+</section>
+
+<section class="max-w-4xl mx-auto mt-20 mb-10">
+    <h2 class="text-5xl 2xl:text-6xl font-bold text-white text-center">
+        What This Project Shows <span class="text-brand">About Me</span>
+    </h2>
+</section>
+<section class="max-w-6xl 2xl:max-w-7xl mx-auto  flex flex-col items-center justify-center">
+<div id="portfolio-container">
+    <div id="game-section">
+      <div id="bubble"></div>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="instructions text-brand">
+      Use <span class="key-hint">SPACE</span> or <span class="key-hint">CLICK</span> to see expertise
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+ <footer class=" text-white py-12">
+    
+    <div class="px-6 md:px-12">
+        <div class="w-full h-[1px] bg-gray-800 mb-10"></div>
+    </div>
+
+    <p class="text-center">powered by faisal — thinking in systems.</p>
+    </div>
+</footer>
+<script>
+    const startCounter = (el) => {
+        const target = +el.getAttribute('data-target');
+        const count = +el.innerText;
+        const speed = 100; // Speed of animation
+        const inc = target / speed;
+
+        if (count < target) {
+            el.innerText = Math.ceil(count + inc);
+            setTimeout(() => startCounter(el), 20);
+        } else {
+            el.innerText = target;
+        }
+    };
+
+    const observerOptions = {
+        threshold: 0.5 // Start when 50% of section is visible
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('.counter');
+                counters.forEach(counter => startCounter(counter));
+                observer.unobserve(entry.target); // Run only once
+            }
+        });
+    }, observerOptions);
+
+    // Observe the container
+    document.querySelectorAll('.glass').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Game
+
+        const container = document.getElementById("game-section");
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const bubble = document.getElementById("bubble");
+
+    const config = {
+      gravity: 3000,
+      jumpForce: -1000,
+      runSpeed: 300,
+      scale: 0.5,
+      groundY: 0.85
+    };
+
+    let state = {
+      p: { x: 0, y: 0, vy: 0, onGround: true, frame: 0 },
+      scroll: 0,
+      lastTime: 0,
+      skillIdx: 0
+    };
+
+    const SKILLS = ["Managing design + tech + business stakeholders", "Leading full-cycle innovation (research → design → product → delivery)", "Turning research into practical product strategies", "Driving measurable impact through UX & digital transformation"];
+    const spriteSheet = new Image();
+    spriteSheet.src = "assets/img/limbo_sprites_clean.png";
+
+    const gnarledTrees = Array.from({length: 12}, () => ({
+      x: Math.random() * 5000,
+      depth: 0.3 + Math.random() * 0.7,
+      trunkW: 25, 
+      h: 400 + Math.random() * 300,
+      curve: (Math.random() - 0.5) * 60,
+      branches: Array.from({length: 5}, () => ({
+        relY: 0.3 + Math.random() * 0.5,
+        len: 60 + Math.random() * 80,
+        angle: -Math.PI/3 - Math.random() * Math.PI/2,
+        twist: (Math.random() - 0.5) * 30
+      }))
+    }));
+
+    function resize() {
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+      state.p.y = canvas.height * config.groundY;
+    }
+    window.onresize = resize; resize();
+
+    function drawGnarledTree(tx, t) {
+      const h = canvas.height * config.groundY;
+      const d = Math.floor(t.depth * 50);
+      ctx.fillStyle = ctx.strokeStyle = `rgb(${d},${d},${d})`;
+      ctx.beginPath();
+      let rootW = t.trunkW * t.depth;
+      ctx.moveTo(tx - rootW/2, h);
+      ctx.quadraticCurveTo(tx + t.curve, h - t.h/2, tx, h - t.h);
+      ctx.lineWidth = rootW; ctx.lineCap = "round"; ctx.stroke();
+      t.branches.forEach(b => {
+        let bY = h - (t.h * b.relY), bX = tx + (t.curve * (1 - b.relY)); 
+        ctx.lineWidth = 3 * t.depth; ctx.beginPath(); ctx.moveTo(bX, bY);
+        ctx.quadraticCurveTo(bX + Math.cos(b.angle)*b.len*0.5, bY + Math.sin(b.angle)*b.len*0.5 + b.twist, bX + Math.cos(b.angle)*b.len, bY + Math.sin(b.angle)*b.len);
+        ctx.stroke();
+      });
+    }
+
+    function doJump() {
+      if(state.p.onGround) {
+        state.p.vy = config.jumpForce;
+        state.p.onGround = false;
+        
+        // Popup trigger with Skill Change
+        bubble.innerText = SKILLS[state.skillIdx % SKILLS.length];
+        state.skillIdx++;
+        
+        // Animation reset & start
+        bubble.classList.remove('active');
+        void bubble.offsetWidth; // Force reflow for animation restart
+        bubble.classList.add('active');
+        
+        setTimeout(() => bubble.classList.remove('active'), 5000);
+      }
+    }
+
+    function update(dt) {
+      state.scroll += config.runSpeed * dt;
+      state.p.vy += config.gravity * dt;
+      state.p.y += state.p.vy * dt;
+      const groundY = canvas.height * config.groundY;
+      if (state.p.y >= groundY) {
+        state.p.y = groundY; state.p.vy = 0; state.p.onGround = true;
+      }
+      if (state.p.onGround) state.p.frame = (state.p.frame + 12 * dt) % 8;
+      else state.p.frame = 3; 
+    }
+
+    function draw() {
+      // Background & Moon
+      const sky = ctx.createRadialGradient(canvas.width/2, canvas.height/4, 20, canvas.width/2, canvas.height/4, canvas.width/1.2);
+      sky.addColorStop(0, "#333"); sky.addColorStop(1, "#000");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.beginPath(); ctx.arc(canvas.width/2, canvas.height/4, 40, 0, Math.PI*2); ctx.fill();
+
+      gnarledTrees.forEach(t => {
+        let tx = (t.x - state.scroll * t.depth) % (canvas.width + 600);
+        if (tx < -300) t.x += canvas.width + 800;
+        drawGnarledTree(tx, t);
+      });
+
+      // Fog
+      const fog = ctx.createLinearGradient(0, canvas.height*0.4, 0, canvas.height*config.groundY);
+      fog.addColorStop(0, "transparent"); fog.addColorStop(1, "rgba(255,255,255,0.05)");
+      ctx.fillStyle = fog; ctx.fillRect(0, canvas.height*0.3, canvas.width, canvas.height*0.6);
+
+      // Ground
+      ctx.fillStyle = "#000"; ctx.fillRect(0, canvas.height * config.groundY, canvas.width, canvas.height);
+      for(let i=0; i<canvas.width; i+=5) {
+          let gh = 10 + Math.sin(i * 0.15 + state.scroll * 0.05) * 6;
+          ctx.beginPath(); ctx.moveTo(i, canvas.height*config.groundY); ctx.lineTo(i+2, canvas.height*config.groundY-gh); ctx.lineTo(i+5, canvas.height*config.groundY); ctx.fill();
+      }
+
+      // Sprite & Popup Position
+      if (spriteSheet.complete) {
+        const sw = spriteSheet.width / 8, sh = spriteSheet.height / 2;
+        const dw = sw * config.scale, dh = sh * config.scale;
+        const charX = canvas.width * 0.2, charY = state.p.y - dh;
+        
+        ctx.drawImage(spriteSheet, Math.floor(state.p.frame)*sw, (state.p.onGround?0:sh), sw, sh, charX, charY, dw, dh);
+        
+        // Positioning the bubble at the right corner of head
+        if (bubble.classList.contains('active')) {
+          bubble.style.left = (charX + (dw * 0.85)) + "px"; 
+          bubble.style.top = (charY - 15) + "px"; 
+        }
+      }
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.033, (now - state.lastTime) / 1000);
+      state.lastTime = now;
+      update(dt); draw();
+      requestAnimationFrame(loop);
+    }
+
+    container.addEventListener("mousedown", doJump);
+    window.addEventListener("keydown", (e) => { 
+  // Agar Space dabaya jaye to scroll roko aur jump karo
+  if(e.code === "Space") {
+    e.preventDefault(); // Ye line scroll honay se rokegi
+    doJump(); 
+  }
+});
+    requestAnimationFrame(loop);
+</script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="assets/Js/header.js"></script>
+</body>
+</html>

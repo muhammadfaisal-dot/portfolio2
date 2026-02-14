@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faisal - Casefile</title>
+    <link rel="shortcut icon" href="assets/img/faisal-logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/about.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Space+Grotesk:wght@300;400;500;600;700&family=Waterfall&family=Sue+Ellen+Francisco&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div> -->
+
+    <div class="bg-container" id="bg-assets"></div>
+
+    <main class="container mx-auto max-w-5xl 2xl:max-w-7xl 2xl:pl-40 flex flex-col md:flex-row items-center gap-10 relative z-10 mt-20 py-12">
+        <div class="w-full md:w-1/3 flex justify-center">
+            <div class="pop-out-card">
+                <div class="card-inner1 shadow-2xl">
+                    <img src="assets/img/faisal-about.png" alt="M Faisal" class="faisal-image" data-aos="fade-up"
+     data-aos-duration="3000">
+                    <div class="content-overlay">
+                        <h1 class="text-4xl text-left font-bold tracking-tight">M Faisal</h1>
+     <p class="text-sm text-left  tracking-tight">Innovation & CX Consultant</p>
+                        <div class="flex gap-3 mb-2 mt-4">
+                            <a href="contact.html"><button class="bg-white text-[#0092FD] px-4 py-3 text-[12px] font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:bg-white hover:shadow-[0_0_25px_5px_rgba(1,91,183,0.6)] active:scale-95" data-aos="fade-right"
+     data-aos-duration="1000">
+                                CONTACT ME
+                            </button></a>
+                            <a href="assets/pdf/Faisal Profile.pdf" download="Faisal Profile.pdf">
+                                <button class="bg-white text-[#0092FD] px-4 py-3 text-[12px] font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:bg-white hover:shadow-[0_0_25px_5px_rgba(1,91,183,0.6)] active:scale-95" data-aos="fade-left"
+     data-aos-duration="1000">
+                               ↓ DOWNLOAD CV
+                            </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full md:w-2/3 text-center md:text-left mt-20">
+            <p id="animate-text" style="line-height: 45px;" class="text-2xl md:text-3xl lg:text-4xl font-bold leading-relaxed text-slate-200 capitalize">
+    Innovation consultant & <br> customer experience expert  
+</p>
+<p class="text-[26px] font-light text-theme" id="animate-text">blending design, strategy & technology <br> to deliver impact at scale</p>
+            <div class="flex flex-wrap justify-center md:justify-start items-center gap-8 pt-8">
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-800/20 backdrop-blur-md border border-slate-700/50">
+                    <img src="assets/img/cspo-logo.png" class="w-full h-full object-contain">
+                </div>
+                <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-slate-800/20 backdrop-blur-md border border-slate-700/50 " style="animation-delay: -3s;">
+                    <img src="assets/img/ibm-logo.png" class="w-full h-full object-contain">
+                </div>
+            </div>
+        </div>
+    </main>
+<!-- Work Journey  -->
+<section class=" text-white 2xl:pl-40  overflow-hidden flex items-center justify-center mt-20">
+    <div class="relative w-full max-w-5xl 2xl:max-w-7xl" id="journey-wrapper">
+        
+        <div class="absolute left-10 top-0 z">
+            <h1 class="text-4xl font-bold tracking-tight mb-40" >
+                Where i have Built <span class="text-[#0092FD]">Impact</span>
+            </h1>
+        </div>
+
+        <div class="road-container-left"></div>
+
+        <div id="car">
+            <img id="car-img" src="assets/img/journey_car.png" alt="car">
+        </div>
+
+        <div class="space-y-40 pt-52">
+            <div class="journey-step relative grid 2xl:grid-cols-[100px_60px_150px_1fr] grid-cols-[100px_60px_150px_1fr] items-start ">
+                
+                <div class="flex justify-center mt-10">
+                    <img src="assets/img/trees.png" class="step-tree w-16 h-16 object-contain">
+                </div>
+
+                <div class="relative h-full flex justify-center mt-14">
+                    <div class="dashed-pin"></div>
+                    <div class="pin-circle"></div>
+                </div>
+
+                <div class="pl-12 mt-10">
+                    <span class="text-white font-bold text-sm date-text">Feb 2025 - Present</span>
+                </div>
+
+                <div>
+                    <div class="content-card">
+                        <h2 class="text-3xl font-bold mb-1">Innovation Consultant</h2>
+                        <p class="text-[#0092FD] font-semibold text-lg mb-4">HUED Innovation & Design, Saudia Arabia</p>
+                        <div class="space-y-3">
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Led day-to-day operations and activation of REGA’s newly launched innovation lab (Re:Lab),coordinating governance, stakeholders, and delivery cadence.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Designed an insurance-backed rent-default support solution serving 1.2M+ beneficiaries, aligned to a SAR 150M program budget.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Prepared REGA for the Qiyas Digital Transformation Index 2025, including evidence readiness, gap closure, and submission coordination.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Designed and delivered an Innovation Leaders Program, training 10 ambassadors to lead initiatives and embed innovation practices.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Planned and delivered 3 cross-authority hackathons, from challenge design to execution and post-event follow-through.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Co-developed an innovation services & enablers guide with RDIA, structuring practical tools and pathways for innovators.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Automated digital transformation index workflows for clients, improving reporting speed and audit readiness.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Built innovation roadmaps and operating models for major entities like RIPC, including intake, prioritization, governance, and KPI frameworks.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Developed a facility innovation initiative for GAMI using quadruped robotics - Boston Dynamics for inspection/safety use-cases.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Submitted a Smart City proposal for KAFD, defining priority use-cases and value-realization approach.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Led internal innovation initiatives at HUED (development program, onboarding experience, and BD automation).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="space-y-40 pt-14">
+            <div class="journey-step relative grid grid-cols-[100px_60px_150px_1fr] items-start ">
+                
+                <div class="flex justify-center mt-10">
+                    <img src="assets/img/trees.png" class="step-tree w-16 h-16 object-contain">
+                </div>
+
+                <div class="relative h-full flex justify-center mt-14">
+                    <div class="dashed-pin"></div>
+                    <div class="pin-circle"></div>
+                </div>
+
+                <div class="pl-12 mt-10">
+                    <span class="text-white font-bold text-sm date-text ">Dec 2023 - <br> Oct 2024</span>
+                </div>
+
+                <div>
+                    <div class="content-card">
+                        <h2 class="text-3xl font-bold mb-1">Product Manager</h2>
+                        <p class="text-[#0092FD] font-semibold text-lg mb-4">InEvent Inc., United States</p>
+                        <div class="space-y-3">
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Monitered the entrie product department with its devision such as UI/UX, product analysts, developers and quality analysts to ensure timely delivery of product and features.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Defined roadmaps, prioritization and resource allocation, to increase the velocity and value of all feature releases.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Successfully introduced innovative features, including PhotoMatch AI, website builder, and ChatGPT integration in the platform, resulting in a 30% increase in user engagement and client retention.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Collaborated closely with marketing teams to ensure effective product positioning and go-to-market strategies.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Established and tracked KPIs for the product team, improving overall team performance.</p>
+                            </div>
+                            <div class="bullet-item flex items-start gap-3">
+                                <div class="bullet-dot mt-2"></div>
+                                <p class="text-white text-sm">Implemented agile methodologies to streamline product design timeline and development processes, reducing time-to-market and improving sprint velocity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="space-y-40 pt-14">
+            <div class="journey-step relative grid grid-cols-[100px_60px_150px_1fr] items-start ">
+                
+                <div class="flex justify-center mt-10">
+                    <img src="assets/img/trees.png" class="step-tree w-16 h-16 object-contain">
+                </div>
+
+                <div class="relative h-full flex justify-center mt-14">
+                    <div class="dashed-pin"></div>
+                    <div class="pin-circle"></div>
+                </div>
+
+                <div class="pl-12 mt-10">
+                    <span class="text-white font-bold text-sm date-text ">Nov 2021 - <br> Nov 2023</span>
+                </div>
+
+                <div>
+                    <div class="content-card">
+                        <h2 class="text-3xl font-bold mb-1">Assistant Manager - Innovation</h2>
+                        <p class="text-[#0092FD] font-semibold text-lg mb-4">United Bank Limited, Pakistan</p>
+                        <div class="space-y-3">
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Initiated a product improvement plan to improve system capabilities and reduce operational costs by 241 million rupees.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Managed and executed product roadmaps for multiple product features to achieve the goal of digitalization.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Pioneered the banking industry’s first “Go Green” initiative, reducing brand visit CO2 emissions by 3,274 grams on average.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Reduced fraudulent activities by 70% month over month through implementing biometric verification in Digital App.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Managed modernization project including new CRM, Artificial Intelligence, WhatsApp banking and Fraud Prevention Tech.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Transformed internal cultures of 700+ contact center agents through happiness calendars and campaigns.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Led collaborated efforts with IT and stakeholders, resulting in successful launch of UBL Business Banking Portal.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Managed the CX team to increase Islamic Banking market share by 25%.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Oversaw product team of 10 members and external software house, providing guidance and leadership to increase team productivity.</p>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="space-y-40 pt-14">
+            <div class="journey-step relative grid grid-cols-[100px_60px_150px_1fr] items-start ">
+                
+                <div class="flex justify-center mt-10">
+                    <img src="assets/img/trees.png" class="step-tree w-16 h-16 object-contain">
+                </div>
+
+                <div class="relative h-full flex justify-center mt-14">
+                    <div class="dashed-pin"></div>
+                    <div class="pin-circle"></div>
+                </div>
+
+                <div class="pl-12 mt-10">
+                    <span class="text-white font-bold text-sm date-text ">Nov 2021 - <br> Nov 2023</span>
+                </div>
+
+                <div>
+                    <div class="content-card">
+                        <h2 class="text-3xl font-bold mb-1">Innovation Associate</h2>
+                        <p class="text-[#0092FD] font-semibold text-lg mb-4">United Bank Limited, Pakistan</p>
+                        <div class="space-y-3">
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Contributed to multi-departmental project for improved user interface design, resulting in 10% increase in digital adaption.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Conducted market analysis for optimizing bill payment journeys for non-digital audience and migrated 40% of the branch customers to digital bill payments.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Supported the implementation of Agile practices, improving project delivery speed by 15%.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Led cross-functional teams of developers and CX designers to deliver enterprise solutions, boosting revenue by $2M.</p>
+    </div>
+    <div class="bullet-item flex items-start gap-3">
+        <div class="bullet-dot mt-2"></div>
+        <p class="text-white text-sm">Released multiple new features of UBL’s Dubai Digital App for user satisfaction and retention.</p>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+</section>
+
+<!-- Education And Certification -->
+    <div class="max-w-5xl mx-auto 2xl:max-w-7xl">
+        <div class="h-[30vh] flex flex-col items-center justify-end pb-10">
+            <h1 class="text-5xl font-bold tracking-widest " > <span class="text-theme">Education</span> & Certifications </h1>
+        </div>
+        
+        <div class="mb-20">
+            <div class="flex items-center gap-6 mb-2" data-aos="fade-right">
+                <h2 class="text-2xl font-bold tracking-tight whitespace-nowrap">Education</h2>
+                
+            </div>
+
+            <div class="glass-card relative overflow-hidden rounded-[2rem] p-8 md:p-12" data-aos="zoom-in">
+                <div class="absolute -top-24 -right-24 w-80 h-80 bg-[#0092FD] opacity-10 rounded-full blur-[100px]"></div>
+                
+                <div class="flex flex-col md:flex-row items-center gap-10 relative z-10">
+                    <div class="w-20 h-20 bg-theme/10 rounded-2xl flex items-center justify-center border border-theme/20">
+                        <i class="fa-solid fa-graduation-cap text-4xl text-theme"></i>
+                    </div>
+                    <div class="text-center md:text-left">
+                        <span class="text-theme font-bold tracking-[0.3em] text-[10px] uppercase">Academic Excellence</span>
+                        <h3 class="text-2xl md:text-2xl font-black mt-2">Bachelor of Business Administration</h3>
+                        <p class="text-white text-sm mt-2 font-medium">Shaheed Zulfiqar Ali Bhutto Institute of Science and Technology</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="flex items-center gap-6 mb-2" data-aos="fade-right">
+                <h2 class="text-2xl font-bold tracking-tight whitespace-nowrap">Certifications</h2>
+                <div class="w-full glow-line"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up">
+                    <i class="fa-solid fa-certificate text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Certified Scrum Product Owner</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">Scrum Alliance</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-lightbulb text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Design Thinking Practitioner</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">IBM</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up">
+                    <i class="fa-solid fa-pen-nib text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Interdisciplinary Digital Design</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">UBL</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-layer-group text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Enterprise Product Management</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">United Bank Limited</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up">
+                    <i class="fa-solid fa-file-excel text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Advanced Excel for Business</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">Macquarie University</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl flex items-center gap-6" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-leaf text-2xl text-theme opacity-80"></i>
+                    <div class="overflow-hidden">
+                        <h4 class="text-lg font-bold whitespace-nowrap">Sustainable Digital Innovation</h4>
+                        <p class="text-white text-[10px] font-bold capitalize tracking-widest mt-1">EIT Digital</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 md:p-10 rounded-3xl md:col-span-2 flex flex-col md:flex-row justify-between items-center gap-6 border-theme/30" data-aos="fade-up">
+                    <div class="flex items-center gap-6">
+                        
+                            <i class="fa-solid fa-chart-line text-2xl text-theme"></i>
+                        
+                        <div>
+                            <h4 class="text-xl md:text-xl font-black tracking-tight">Digital Analytics Diploma</h4>
+                            <p class="text-white font-bold text-[10px] capitalize tracking-[0.2em] mt-1">Institute of Business Administration (IBA)</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Tools & Softwares -->
+     <section class="orbit-section " id="trigger-section">
+        <div class="mt-20 flex flex-col items-center justify-end">
+            <h1 class="text-5xl font-bold tracking-widest mb-10 " >Tools & <span class="text-theme">Softwares</span></h1>
+        </div>
+        <div class="orbit-sticky-wrapper">
+            <svg id="orbit-svg" viewBox="0 0 800 800">
+                <defs>
+                    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#0092FD" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#0092FD" stop-opacity="0.9" />
+                    </linearGradient>
+                </defs>
+
+                <g id="lines-content"></g>
+                <g id="icons-content"></g>
+
+                <g id="center-group">
+                    <rect x="360" y="360" width="80" height="80" class="center-box" rx="15" />
+                    <image href="assets/img/faisal-logo.png" x="375" y="375" width="50" height="50" />
+                </g>
+            </svg>
+        </div>
+    </section>
+<!-- Skills -->
+    <section id="pills-section" class="flex items-center justify-center min-h-[500px] p-4 bg-black ">
+        <div id="canvas-container" class="relative w-full max-w-5xl h-[400px] border border-white/20 shadow-2xl">
+            <div id="blur-bg"></div>
+            <div class="absolute top-6 left-0 w-full text-center z-10 pointer-events-none">
+                <h1 class="text-white text-3xl md:text-4xl font-handwritten tracking-widest uppercase mb-1">Strategy is Messy.</h1>
+                <p class="text-white/80 text-sm font-outfit font-light">These Are The Tools I Use To Fix It</p>
+            </div>
+            <div id="physics-world" class="w-full h-full relative z-20"></div>
+        </div>
+    </section>
+<!-- Footer -->
+ <footer class="bg-black text-white py-12">
+    
+    <div class="px-6 md:px-12">
+        <div class="w-full h-[1px] bg-gray-800 mb-10"></div>
+    </div>
+
+    <p class="text-center">powered by faisal — thinking in systems.</p>
+    </div>
+</footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+    <script src="assets/Js/about.js"></script>
+    <script src="assets/Js/header.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "faisal-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "cd resume && npm run dev",
+    "build": "cd resume && npm run build",
+    "preview": "cd resume && npm run preview"
+  }
+}

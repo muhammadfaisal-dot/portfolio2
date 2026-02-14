@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+resume/node_modules/
+
+# Build output
+resume/dist/
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE / OS
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# Backup / unused (delete manually if needed)
+original/
+chotu/
