@@ -14,12 +14,11 @@
           window.location.replace(window.location.origin + base + path);
         }
       })();
-      // Detect non-Retina screens and add scaling class
-      // Mac Retina: dpr >= 2, everything looks crisp at smaller physical size
-      // Non-Retina 1080p: dpr = 1, same CSS pixels but physically larger on screen
+      // Low-DPI screens: non-Retina Mac, Windows 1080p/1366x768, all typical laptops.
+      // dpr <= 1.5: 1 (100%), 1.25 (125%), 1.5 (150% scaling). Class triggers responsive-1080p.css.
       (function() {
         var dpr = window.devicePixelRatio || 1;
-        if (dpr < 1.5) {
+        if (dpr <= 1.5) {
           document.documentElement.classList.add('non-retina');
         }
       })();
