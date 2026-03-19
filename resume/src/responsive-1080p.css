@@ -32,6 +32,18 @@ html.non-retina {
   html:not(.non-retina) #innovator-bot,
   html:not(.non-retina) .chotu-bot-wrap { zoom: 1.3333 !important; }
   html:not(.non-retina) #pills-section .pills-canvas-container { zoom: 1.1 !important; max-width: min(90vw, 880px) !important; height: 340px !important; }
+  /* Unified content width when JS has not run */
+  html:not(.non-retina) #resume-hero,
+  html:not(.non-retina) #projects-page,
+  html:not(.non-retina) #contact-page,
+  html:not(.non-retina) #card-deck-section .max-w-6xl,
+  html:not(.non-retina) #featured-projects,
+  html:not(.non-retina) #journey-wrapper,
+  html:not(.non-retina) #resume-education {
+    max-width: 64rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
 }
 
 /* ---- Navbar ----
@@ -127,12 +139,20 @@ html.non-retina footer {
   padding-bottom: 1.5rem !important;
 }
 
-/* ---- Contact (Let's Talk) page: constrain width on non-retina ---- */
-html.non-retina #contact-page {
-  max-width: 48rem !important;
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
+/* ---- Unified content width on non-retina (all pages same) ---- */
+html.non-retina #resume-hero,
+html.non-retina #projects-page,
+html.non-retina #contact-page,
+html.non-retina #card-deck-section .max-w-6xl,
+html.non-retina #featured-projects,
+html.non-retina #journey-wrapper,
+html.non-retina #resume-education {
+  max-width: 64rem !important;
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
 }
+
+/* Contact page typography (non-retina) */
 html.non-retina #contact-page h1 {
   font-size: clamp(2rem, 5vw, 3.5rem) !important;
 }
