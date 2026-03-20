@@ -1,5 +1,5 @@
 import { useState, useEffect, Suspense, lazy } from 'react'
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 import Loader from './components/Loader'
 import Header from './components/Header'
@@ -17,6 +17,7 @@ const ProjectsPage = lazy(() => import('./components/ProjectsPage'))
 const AboutPage = lazy(() => import('./components/AboutPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
 const InnovationStoryPage = lazy(() => import('./components/InnovationStoryPage'))
+const KnowledgeHomePage = lazy(() => import('./components/KnowledgeHomePage'))
 
 function HomePage() {
   return (
@@ -34,6 +35,9 @@ function HomePage() {
 function AppContent() {
   const [loaderDone, setLoaderDone] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
+  const isKnowledgePage =
+    location.pathname.startsWith('/knowledge') || location.pathname === '/story'
 
   const handleLogoClick = (e) => {
     e.preventDefault()
@@ -46,14 +50,16 @@ function AppContent() {
       <ScrollToTop />
       {!loaderDone && <Loader onComplete={() => setLoaderDone(true)} />}
       <Header onLogoClick={handleLogoClick} />
-      <InnovatorBot />
+      {!isKnowledgePage && <InnovatorBot />}
       <main>
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
-            <Route path="/knowledge" element={<InnovationStoryPage />} />
+            <Route path="/knowledge/iso-56001" element={<InnovationStoryPage />} />
+            <Route path="/knowledge/iso-56000" element={<InnovationStoryPage />} />
+            <Route path="/knowledge" element={<KnowledgeHomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/story" element={<InnovationStoryPage />} />
             <Route path="/contact" element={<ContactPage />} />

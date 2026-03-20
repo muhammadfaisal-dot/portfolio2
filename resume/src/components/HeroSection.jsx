@@ -9,6 +9,9 @@ const TYPING_TEXTS = [
   "<span style='font-weight:700 !important'>\u201CWhat if?\u201D into <span style='color:#0092FD;text-shadow:0 0 15px rgba(0,136,255,0.4);font-weight:700'>\u201CWhat is.\u201D</span></span>",
 ]
 
+/* Bump this when replacing public/assets/img/nowlive.svg so browsers load the new file (SVGs are cached aggressively). */
+const NOWLIVE_SVG_VERSION = '3'
+
 const STAR_COUNT = 150
 const CONNECTION_DIST = 120
 const MOUSE_RADIUS = 150
@@ -208,26 +211,49 @@ export default function HeroSection() {
       </div>
       <div className="z-30 w-full flex flex-col hero-text-main">
         <div className="flex flex-col items-start justify-center mt-56 hero-text">
-          <h3 className="font-light text-white hero-text-fluid">
-            Hi, I'm <span className="font-bold">Faisal</span>. I specialize in turning
-          </h3>
+          <div className="relative inline-block">
+            <h3 className="font-light text-white hero-text-fluid">
+              Hi, I'm <span className="font-bold">Faisal</span>. I specialize in turning
+            </h3>
+            <Link
+              to="/knowledge/iso-56001"
+              className="hero-nowlive-link absolute -top-10 right-0 w-[14rem] md:w-[18rem] lg:w-[22rem] -translate-x-[2%] -translate-y-[20%] block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FD] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg"
+              aria-label="Now live: open The ISO 56001 Explorer"
+            >
+              <img
+                src={`${assetUrl('assets/img/nowlive.svg')}?v=${NOWLIVE_SVG_VERSION}`}
+                alt=""
+                className="w-full h-auto object-contain pointer-events-none"
+              />
+            </Link>
+          </div>
           <h2 className="mt-2 leading-tight hero-text-fluid font-bold">
             <span dangerouslySetInnerHTML={{ __html: typingHtml }} />
             <span className="cursor1">|</span>
           </h2>
-          <button 
-            onClick={() => {
-              const el = document.getElementById('featured-projects');
-              if (el) {
-                const offset = 120;
-                const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({ top, behavior: 'smooth' });
-              }
-            }}
-            className="primary-cta-btn hero-text-fluid bg-white text-[#0092FD] px-5 py-3 font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:shadow-[0_0_18px_4px_rgba(0,146,253,0.55)] active:scale-95 mt-3 2xl:mt-8"
-          >
-            See My Work
-          </button>
+          <div className="flex items-center gap-5 mt-3 2xl:mt-8">
+            <button
+              onClick={() => {
+                const el = document.getElementById('featured-projects')
+                if (el) {
+                  const offset = 120
+                  const top = el.getBoundingClientRect().top + window.pageYOffset - offset
+                  window.scrollTo({ top, behavior: 'smooth' })
+                }
+              }}
+              className="primary-cta-btn hero-text-fluid bg-white text-[#0092FD] px-5 py-3 font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:shadow-[0_0_18px_4px_rgba(0,146,253,0.55)] active:scale-95"
+            >
+              See My Work
+            </button>
+
+            <Link
+              to="/knowledge"
+              className="primary-cta-btn hero-text-fluid bg-[#1a1a1a] text-white px-5 py-3.5 font-bold uppercase tracking-widest rounded-lg transition-all duration-300 hover:shadow-[0_0_18px_4px_rgba(0,146,253,0.55)] active:scale-95 inline-block"
+              aria-label="KNOWLEDGE SPACE"
+            >
+              KNOWLEDGE SPACE
+            </Link>
+          </div>
         </div>
         <div className="flex flex-col qoute-text -translate-y-3">
           <div className="flex items-start gap-3">
