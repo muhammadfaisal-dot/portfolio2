@@ -53,6 +53,7 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/knowledge" element={<InnovationStoryPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/story" element={<InnovationStoryPage />} />
             <Route path="/contact" element={<ContactPage />} />
