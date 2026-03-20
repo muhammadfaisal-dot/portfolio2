@@ -8,7 +8,7 @@ export default function Header({ onLogoClick }) {
         <nav className="glass-nav rectangle flex items-center justify-between gap-4 px-6 py-3 w-full rounded-[15px]">
           <div className="text-3xl font-black italic pt-2">
             <Link to="/" onClick={onLogoClick}>
-              <img src={assetUrl('assets/img/faisal-logo.svg')} alt="Faisal Logo" />
+              <img src={assetUrl('assets/img/logo.svg')} alt="Faisal Logo" />
             </Link>
           </div>
           <ul className="flex space-x-5 text-[12px] font-bold uppercase tracking-[0.2em] text-gray-400">
