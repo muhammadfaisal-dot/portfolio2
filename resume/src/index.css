@@ -5711,11 +5711,7 @@ li:hover .bullet-dot {
   --radius-md: 16px;
 
   color: var(--text);
-  background:
-    radial-gradient(circle at 15% 20%, rgba(0, 146, 253, 0.15), transparent 28%),
-    radial-gradient(circle at 82% 18%, rgba(0, 146, 253, 0.12), transparent 24%),
-    radial-gradient(circle at 50% 78%, rgba(0, 146, 253, 0.1), transparent 26%),
-    linear-gradient(180deg, #081120 0%, #050910 42%, #04070d 100%);
+  background: linear-gradient(180deg, #081120 0%, #050910 42%, #04070d 100%);
   min-height: 100vh;
   overflow-x: hidden;
 
