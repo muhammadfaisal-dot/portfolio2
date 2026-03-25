@@ -1,10 +1,12 @@
 import { createPortal } from 'react-dom'
 import { useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { assetUrl } from '../lib/assetPath.js'
 
 export default function Header({ onLogoClick }) {
   const navWrapRef = useRef(null)
+  const { pathname } = useLocation()
+  const showIso56001Tagline = pathname === '/knowledge/iso-56001-explorer'
 
   useEffect(() => {
     const navWrapEl = navWrapRef.current
@@ -94,6 +96,14 @@ export default function Header({ onLogoClick }) {
             </Link>
           </div>
         </div>
+        {showIso56001Tagline ? (
+          <img
+            className="site-header-tagline"
+            src={assetUrl('assets/img/tagline.svg')}
+            alt="Tagline"
+            aria-hidden="true"
+          />
+        ) : null}
       </div>
     </header>
   )
