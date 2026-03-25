@@ -10,7 +10,7 @@
 
 /* Base zoom for low-DPI — applies to .non-retina (JS) or @media fallback */
 html.non-retina {
-  zoom: 0.75 !important;
+  zoom: 0.9 !important;
 }
 
 /*
@@ -19,18 +19,18 @@ html.non-retina {
 */
 @media (max-resolution: 1.5dppx) and (min-width: 1024px) {
   html:not(.non-retina) {
-    zoom: 0.75 !important;
+    zoom: 0.9 !important;
   }
-  html:not(.non-retina) header { zoom: 1.3333 !important; }
+  html:not(.non-retina) header { zoom: 1.1111 !important; }
   html:not(.non-retina) .hero-text-main { padding-left: 60vw !important; }
   html:not(.non-retina) .qoute-text { margin-top: 12% !important; }
-  html:not(.non-retina) .about-casefile-wrapper { zoom: 1.3333 !important; }
+  html:not(.non-retina) .about-casefile-wrapper { zoom: 1.1111 !important; }
   html:not(.non-retina) .about-innovation-narrative {
     padding-left: 12vw !important;
     padding-right: 12vw !important;
   }
   html:not(.non-retina) #innovator-bot,
-  html:not(.non-retina) .chotu-bot-wrap { zoom: 1.3333 !important; }
+  html:not(.non-retina) .chotu-bot-wrap { zoom: 1.1111 !important; }
   html:not(.non-retina) #pills-section .pills-canvas-container { zoom: 1.1 !important; max-width: min(90vw, 880px) !important; height: 340px !important; }
   /* Unified content width when JS has not run */
   html:not(.non-retina) #resume-hero,
@@ -49,7 +49,7 @@ html.non-retina {
 /* ---- Navbar ----
    Counter-scale so header stays 100% (same as project pages). */
 html.non-retina header {
-  zoom: 1.3333 !important;
+  zoom: 1.1111 !important;
 }
 
 /* ---- Homepage Hero ----
@@ -81,7 +81,7 @@ html.non-retina .qoute-text {
    Counter-scale so bot and "Hover Me!" stay same visual size. */
 html.non-retina #innovator-bot,
 html.non-retina .chotu-bot-wrap {
-  zoom: 1.3333 !important;
+  zoom: 1.1111 !important;
 }
 
 /* ---- Featured Projects ----
@@ -112,7 +112,7 @@ html.non-retina #pills-section .pills-canvas-container p {
 /* ---- Casefile Page ----
    Fixed canvases must match viewport; counter-scale wrapper. */
 html.non-retina .about-casefile-wrapper {
-  zoom: 1.3333 !important;
+  zoom: 1.1111 !important;
 }
 
 /* Casefile innovation text */
