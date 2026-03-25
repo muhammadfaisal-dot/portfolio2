@@ -440,16 +440,7 @@ header nav.rectangle img {
 }
 
 .site-header .rectangle::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -28%;
-  width: 28%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(112, 175, 255, 0.95), transparent);
-  box-shadow: 0 0 18px rgba(112, 175, 255, 0.85);
-  animation: nav-scan 6.5s linear infinite;
-  pointer-events: none;
+  content: none;
 }
 
 .site-header .navbar-inner {
@@ -578,15 +569,6 @@ header nav.rectangle img {
   height: calc(42px - (3px * var(--nav-progress, 0)));
   display: block;
   object-fit: contain;
-}
-
-@keyframes nav-scan {
-  from {
-    left: -25%;
-  }
-  to {
-    left: 105%;
-  }
 }
 
 @media (max-width: 860px) {
