@@ -74,6 +74,10 @@ export default function Header({ onLogoClick }) {
         <div className="navbar">
           <div className="rectangle" />
           <div className="navbar-inner">
+            <Link to="/" onClick={onLogoClick} className="brand-box" aria-label="Faisal home">
+              <img src={assetUrl('assets/img/faisal-logo.svg')} alt="Faisal Logo" className="brand-logo" />
+            </Link>
+
             <nav className="nav-links" aria-label="Primary navigation">
               <NavLink to="/resume" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
                 Resume

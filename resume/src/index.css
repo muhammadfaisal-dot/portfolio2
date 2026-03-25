@@ -460,10 +460,10 @@ header nav.rectangle img {
   transform-origin: center top;
   will-change: transform;
   display: grid;
-  grid-template-columns: 1fr calc(102px - (6px * var(--nav-progress, 0)));
+  grid-template-columns: calc(65px - (7px * var(--nav-progress, 0))) 1fr calc(102px - (6px * var(--nav-progress, 0)));
   align-items: center;
   gap: calc(18px - (2px * var(--nav-progress, 0)));
-  padding: 5px calc(16px - (2px * var(--nav-progress, 0)));
+  padding: 5px calc(16px - (2px * var(--nav-progress, 0))) 5px 6px;
 }
 
 .site-header .brand-box {
@@ -604,12 +604,23 @@ header nav.rectangle img {
   }
 
   .site-header .navbar-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: 56px 1fr;
     grid-template-areas:
-      'cta'
-      'links';
+      'brand cta'
+      'links links';
     gap: 12px 14px;
     padding: 8px;
+  }
+
+  .site-header .brand-box {
+    grid-area: brand;
+    width: 56px;
+    height: 56px;
+  }
+
+  .site-header .brand-logo {
+    width: 38px;
+    height: 47px;
   }
 
   .site-header .nav-links {
