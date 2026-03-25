@@ -5,5 +5,8 @@
     "dev": "cd resume && npm run dev",
     "build": "cd resume && npm run build",
     "preview": "cd resume && npm run preview"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
   }
 }
