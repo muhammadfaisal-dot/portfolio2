@@ -6,7 +6,12 @@ import { assetUrl } from '../lib/assetPath.js'
 export default function Header({ onLogoClick }) {
   const navWrapRef = useRef(null)
   const { pathname } = useLocation()
-  const showIso56001Tagline = pathname === '/knowledge/iso-56001-explorer'
+  const initialPathRef = useRef(
+    typeof window !== 'undefined' ? window.location.pathname : pathname,
+  )
+  const showIso56001Tagline =
+    initialPathRef.current === '/knowledge/iso-56001-explorer' &&
+    pathname === '/knowledge/iso-56001-explorer'
 
   useEffect(() => {
     const navWrapEl = navWrapRef.current
