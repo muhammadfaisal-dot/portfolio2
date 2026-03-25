@@ -75,7 +75,7 @@ export default function Header({ onLogoClick }) {
           <div className="rectangle" />
           <div className="navbar-inner">
             <Link to="/" onClick={onLogoClick} className="brand-box" aria-label="Faisal home">
-              <img src={assetUrl('assets/img/logo.svg')} alt="Faisal Logo" className="brand-logo" />
+              <img src={assetUrl('assets/img/faisal-logo.svg')} alt="Faisal Logo" className="brand-logo" />
             </Link>
 
             <nav className="nav-links" aria-label="Primary navigation">
