@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { assetUrl } from '../lib/assetPath.js'
 import Iso56001AtomEcosystem from './Iso56001AtomEcosystem'
 import Footer from './Footer'
 
 export default function InnovationStoryPage() {
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.body.classList.add('knowledge-page')
@@ -130,7 +131,11 @@ export default function InnovationStoryPage() {
                   How innovation systems are designed, implemented, and improved.
                 </div>
 
-                <button type="button" className="knowledge-iso-56002-btn">
+                <button
+                  type="button"
+                  className="knowledge-iso-56002-btn"
+                  onClick={() => navigate('/knowledge/iso-56002')}
+                >
                   EXPLORE
                 </button>
               </div>
@@ -151,7 +156,11 @@ export default function InnovationStoryPage() {
                   What organizations need in place to manage innovation systematically.
                 </div>
 
-                <button type="button" className="knowledge-iso-56002-btn">
+                <button
+                  type="button"
+                  className="knowledge-iso-56002-btn"
+                  onClick={() => navigate('/knowledge/iso-56001-explorer')}
+                >
                   EXPLORE
                 </button>
               </div>
