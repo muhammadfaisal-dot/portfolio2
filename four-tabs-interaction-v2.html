@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planning Tabs Interaction v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000000;
+      --text:#f5f7fb;
+      --muted:rgba(255,255,255,.80);
+      --blue:#0092FD;
+      --green:#40e184;
+      --yellow:#f5b335;
+      --red:#ff5860;
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
+      min-height:100%;
+      background:#000;
+      color:var(--text);
+      font-family:"Space Grotesk",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+
+    body{
+      padding:32px;
+      display:grid;
+      place-items:center;
+    }
+
+    .wrap{
+      width:min(1760px,100%);
+    }
+
+    .board{
+      display:grid;
+      grid-template-columns:minmax(340px, 640px) minmax(460px, 1fr);
+      gap:34px;
+      align-items:stretch;
+    }
+
+    .tabs{
+      display:grid;
+      gap:18px;
+      align-content:start;
+    }
+
+    .tab{
+      --accent: var(--blue);
+      position:relative;
+      width:100%;
+      min-height:160px;
+      border-radius:26px;
+      border:1.2px solid var(--accent);
+      background:linear-gradient(90deg, #000 0%, #171717 100%);
+      box-shadow:
+        4px 5px 0 var(--accent),
+        0 0 52px 1px rgba(0,0,0,.25),
+        inset 0 0 0 1px rgba(255,255,255,.02);
+      color:#fff;
+      display:grid;
+      grid-template-columns:88px 1fr;
+      align-items:center;
+      gap:18px;
+      text-align:left;
+      padding:24px 30px 24px 26px;
+      cursor:pointer;
+      transition:
+        transform .22s ease,
+        box-shadow .22s ease,
+        background .22s ease,
+        color .22s ease,
+        border-color .22s ease;
+      outline:none;
+    }
+
+    .tab:hover,
+    .tab:focus-visible{
+      transform:translateY(-2px);
+      box-shadow:
+        4px 5px 0 var(--accent),
+        0 0 52px 1px rgba(0,0,0,.25),
+        0 0 20px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .tab.active{
+      background:var(--accent);
+      box-shadow:
+        12px 10px 0 color-mix(in srgb, var(--accent) 95%, black 5%),
+        0 0 52px 1px rgba(0,0,0,.25);
+      color:#fff;
+    }
+
+    .tab .icon-wrap{
+      width:62px;
+      height:62px;
+      border-radius:10px;
+      background:var(--accent);
+      display:grid;
+      place-items:center;
+      box-shadow:0 6px 18px rgba(0,0,0,.18);
+      flex-shrink:0;
+      transition:background .22s ease;
+    }
+
+    .tab.active .icon-wrap{
+      background:#ececec;
+    }
+
+    .check{
+      width:34px;
+      height:34px;
+      display:block;
+    }
+
+    .tab .title{
+      font-size:clamp(20px, 2vw, 36px);
+      line-height:1.16;
+      font-weight:700;
+      letter-spacing:-0.02em;
+      max-width:95%;
+      color:#fff;
+      transition:color .22s ease;
+    }
+
+    .content-panel{
+      position:relative;
+      min-height:772px;
+      border-radius:28px;
+      background:
+        linear-gradient(90deg, rgba(12,12,15,.94) 0%, rgba(7,8,12,.92) 60%, rgba(255,255,255,.035) 100%);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.05),
+        0 40px 60px rgba(0,0,0,.42);
+      overflow:hidden;
+      padding:38px 38px 44px;
+    }
+
+    .content-panel::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at 76% 14%, rgba(255,255,255,.05), transparent 26%),
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,.015) 78%, transparent 100%);
+      pointer-events:none;
+    }
+
+    .content{
+      position:relative;
+      z-index:1;
+      display:none;
+      max-width:98%;
+      animation:fadeIn .28s ease;
+    }
+
+    .content.active{
+      display:block;
+    }
+
+    .content h2{
+      margin:0 0 24px;
+      font-size:clamp(28px, 2.4vw, 56px);
+      line-height:1.05;
+      letter-spacing:-0.03em;
+      font-weight:700;
+    }
+
+    .content h3{
+      margin:46px 0 18px;
+      font-size:clamp(24px, 2vw, 44px);
+      line-height:1.1;
+      letter-spacing:-0.02em;
+      font-weight:700;
+    }
+
+    .content p{
+      margin:0;
+      color:var(--muted);
+      font-size:clamp(22px, 1.7vw, 34px);
+      line-height:1.34;
+      letter-spacing:-0.015em;
+      max-width:96%;
+    }
+
+    .content .spacer{
+      height:46px;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(6px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    @media (max-width: 1280px){
+      body{padding:18px}
+      .board{grid-template-columns:1fr; gap:22px}
+      .content-panel{min-height:540px}
+      .tab{min-height:132px}
+      .tab .title{max-width:100%}
+    }
+
+    @media (max-width: 760px){
+      .tab{
+        grid-template-columns:62px 1fr;
+        min-height:112px;
+        gap:14px;
+        padding:18px;
+        border-radius:20px;
+      }
+      .tab .icon-wrap{width:46px;height:46px;border-radius:8px}
+      .check{width:26px;height:26px}
+      .content-panel{
+        min-height:460px;
+        padding:24px 22px 28px;
+        border-radius:22px;
+      }
+      .tabs{gap:14px}
+      .content h3{margin-top:30px}
+      .content p{max-width:100%}
+      .content .spacer{height:30px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="board">
+      <div class="tabs" role="tablist" aria-label="Planning interaction tabs">
+        <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" data-target="panel-1" style="--accent: var(--blue);">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg class="check" viewBox="0 0 24 24" fill="none">
+              <path d="M20.2 6.3L9.6 16.9L4 11.3" stroke="#0092FD" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="title">Actions to address<br>opportunities and risks</span>
+        </button>
+
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" data-target="panel-2" style="--accent: var(--green);">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg class="check" viewBox="0 0 24 24" fill="none">
+              <path d="M20.2 6.3L9.6 16.9L4 11.3" stroke="#40e184" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="title">Planning to achieve<br>Innovation Objectives</span>
+        </button>
+
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" data-target="panel-3" style="--accent: var(--yellow);">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg class="check" viewBox="0 0 24 24" fill="none">
+              <path d="M20.2 6.3L9.6 16.9L4 11.3" stroke="#f5b335" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="title">Organizational Structures</span>
+        </button>
+
+        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-4" id="tab-4" data-target="panel-4" style="--accent: var(--red);">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg class="check" viewBox="0 0 24 24" fill="none">
+              <path d="M20.2 6.3L9.6 16.9L4 11.3" stroke="#ff5860" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="title">Innovation Portfolio</span>
+        </button>
+      </div>
+
+      <div class="content-panel">
+        <article class="content active" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+          <h2>Identify Opportunities &amp; Risks</h2>
+          <p>Consider context issues and stakeholder needs and expectations. Determine opportunities and risks affecting the innovation management system. Define uncertainties and risk acceptance criteria.</p>
+
+          <h3>Plan Actions</h3>
+          <p>Integrate actions into innovation management processes and evaluate the effectiveness of those actions. Balance prevention versus risk acceptance to achieve continual improvement.</p>
+        </article>
+
+        <article class="content" id="panel-2" role="tabpanel" aria-labelledby="tab-2">
+          <h2>Innovation Objectives</h2>
+          <p>Innovation objectives translate policy and vision into clear targets. They should be aligned across functions and levels, communicated, monitored, and updated when needed.</p>
+
+          <h3>Planning to Achieve Them</h3>
+          <p>The organization plans what will be done, who will be involved, what support is required, how success will be evaluated, and how results will be communicated, protected, and exploited.</p>
+        </article>
+
+        <article class="content" id="panel-3" role="tabpanel" aria-labelledby="tab-3">
+          <h2>Organizational Structures</h2>
+          <p>Innovation needs adaptable structures. The organization should ensure that exploration and creativity can co-exist with deployment and efficiency, and create dedicated structures where uncertainty or disruption requires them.</p>
+
+          <div class="spacer"></div>
+          <p>Create structures that support both exploration and execution.</p>
+        </article>
+
+        <article class="content" id="panel-4" role="tabpanel" aria-labelledby="tab-4">
+          <h2>Innovation Portfolios</h2>
+          <p>Innovation initiatives should be managed as a portfolio. The organization balances risk and return, novelty and time horizon, aligns initiatives with strategy, and regularly evaluates and adjusts the portfolio.</p>
+
+          <div class="spacer"></div>
+          <p>Balance and prioritize initiatives across risk, return, novelty, and time horizon.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.content');
+
+    function activateTab(tab){
+      const target = tab.dataset.target;
+
+      tabs.forEach(btn => {
+        const active = btn === tab;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === target);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        const list = [...tabs];
+        const currentIndex = list.indexOf(tab);
+        let nextIndex = null;
+
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % list.length;
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + list.length) % list.length;
+        if (e.key === 'Home') nextIndex = 0;
+        if (e.key === 'End') nextIndex = list.length - 1;
+
+        if (nextIndex !== null){
+          e.preventDefault();
+          list[nextIndex].focus();
+          activateTab(list[nextIndex]);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
