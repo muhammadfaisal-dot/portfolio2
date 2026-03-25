@@ -1,47 +1,99 @@
 import { createPortal } from 'react-dom'
-import { Link } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 import { assetUrl } from '../lib/assetPath.js'
 
 export default function Header({ onLogoClick }) {
+  const navWrapRef = useRef(null)
+
+  useEffect(() => {
+    const navWrapEl = navWrapRef.current
+    if (!navWrapEl) return
+
+    let navTarget = 0
+    let navCurrent = 0
+    let navFrame = null
+
+    const easeOutCubic = (value) => 1 - (1 - value) ** 3
+
+    const getScrollProgress = () => {
+      const start = 8
+      const distance = 180
+      const raw = (window.scrollY - start) / distance
+      const clamped = Math.max(0, Math.min(1, raw))
+      return easeOutCubic(clamped)
+    }
+
+    const renderNav = () => {
+      navTarget = getScrollProgress()
+      navCurrent += (navTarget - navCurrent) * 0.14
+
+      if (Math.abs(navTarget - navCurrent) < 0.0015) {
+        navCurrent = navTarget
+      }
+
+      navWrapEl.style.setProperty('--nav-progress', navCurrent.toFixed(4))
+
+      if (Math.abs(navTarget - navCurrent) > 0.0015) {
+        navFrame = window.requestAnimationFrame(renderNav)
+      } else {
+        navFrame = null
+      }
+    }
+
+    const requestNavRender = () => {
+      navTarget = getScrollProgress()
+      if (!navFrame) {
+        navFrame = window.requestAnimationFrame(renderNav)
+      }
+    }
+
+    window.addEventListener('scroll', requestNavRender, { passive: true })
+    window.addEventListener('resize', requestNavRender)
+    window.addEventListener('load', requestNavRender)
+    requestNavRender()
+
+    return () => {
+      window.removeEventListener('scroll', requestNavRender)
+      window.removeEventListener('resize', requestNavRender)
+      window.removeEventListener('load', requestNavRender)
+      if (navFrame) window.cancelAnimationFrame(navFrame)
+    }
+  }, [])
+
   const header = (
-    <header className="site-header fixed top-8 left-0 right-0 z-[100] flex justify-center px-2">
-      <div className="box">
-        <nav className="rectangle flex items-center justify-between gap-4 px-1 h-full w-full">
-          <div className="text-3xl font-black italic h-full flex items-center">
-            <Link to="/" onClick={onLogoClick} className="flex items-center">
-              <img
-                src={assetUrl('assets/img/logo.svg')}
-                alt="Faisal Logo"
-                className="nav-logo"
-              />
+    <header className="site-header">
+      <div ref={navWrapRef} className="nav-wrap">
+        <div className="navbar">
+          <div className="rectangle" />
+          <div className="navbar-inner">
+            <Link to="/" onClick={onLogoClick} className="brand-box" aria-label="Faisal home">
+              <img src={assetUrl('assets/img/logo.svg')} alt="Faisal Logo" className="brand-logo" />
+            </Link>
+
+            <nav className="nav-links" aria-label="Primary navigation">
+              <NavLink to="/resume" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                Resume
+              </NavLink>
+              <NavLink to="/projects" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                Projects
+              </NavLink>
+              <NavLink
+                to="/knowledge"
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                Knowledge
+              </NavLink>
+              <NavLink to="/about" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+                Casefile
+              </NavLink>
+            </nav>
+
+            <Link to="/contact" className="cta-shell" aria-label="Let's Talk">
+              <img src={assetUrl('assets/img/lets_talk.svg')} alt="Let's Talk" className="nav-lets" />
             </Link>
           </div>
-          <ul className="nav-links">
-            <li>
-              <Link to="/resume">Resume</Link>
-            </li>
-            <li>
-              <Link to="/projects">Projects</Link>
-            </li>
-            <li>
-              <Link to="/knowledge">Knowledge</Link>
-            </li>
-            <li>
-              <Link to="/about">Casefile</Link>
-            </li>
-          </ul>
-          <Link
-            to="/contact"
-            className="nav-lets-btn"
-            aria-label="Let's Talk"
-          >
-            <img
-              src={assetUrl('assets/img/lets_talk.svg')}
-              alt="Let's Talk"
-              className="nav-lets"
-            />
-          </Link>
-        </nav>
+        </div>
       </div>
     </header>
   )

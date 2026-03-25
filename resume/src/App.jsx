@@ -18,6 +18,7 @@ const AboutPage = lazy(() => import('./components/AboutPage'))
 const ContactPage = lazy(() => import('./components/ContactPage'))
 const InnovationStoryPage = lazy(() => import('./components/InnovationStoryPage'))
 const KnowledgeHomePage = lazy(() => import('./components/KnowledgeHomePage'))
+const Iso56002Page = lazy(() => import('./components/Iso56002Page'))
 
 function HomePage() {
   return (
@@ -58,6 +59,7 @@ function AppContent() {
             <Route path="/resume" element={<ResumePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/knowledge/iso-56001" element={<InnovationStoryPage />} />
+            <Route path="/knowledge/iso-56002" element={<Iso56002Page />} />
             <Route path="/knowledge/iso-56000" element={<InnovationStoryPage />} />
             <Route path="/knowledge" element={<KnowledgeHomePage />} />
             <Route path="/about" element={<AboutPage />} />

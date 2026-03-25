@@ -64,7 +64,7 @@ export default function KnowledgeHomePage() {
                   <div className="knowledge-iso-56002-subtitle">
                     How innovation systems are designed, implemented, and improved.
                   </div>
-                  <Link to="/knowledge/iso-56000" className="knowledge-iso-56002-btn">
+                  <Link to="/knowledge/iso-56002" className="knowledge-iso-56002-btn">
                     EXPLORE
                   </Link>
                 </div>
