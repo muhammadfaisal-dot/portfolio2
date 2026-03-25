@@ -117,6 +117,11 @@ export default function Iso56001ExplorerPage() {
   }, [])
 
   useEffect(() => {
+    // Ensure consistent entry position when navigating client-side
+    window.scrollTo(0, 0)
+  }, [])
+
+  useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
   }, [progress])
 
