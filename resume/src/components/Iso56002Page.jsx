@@ -2037,7 +2037,10 @@ export default function Iso56002Page() {
             standard to see how innovation becomes formally structured.
           </p>
           <div className="knowledge-iso-56002-guidance-btn-wrap">
-            <Link to="/knowledge/iso-56001" className="knowledge-iso-56002-btn knowledge-iso-56002-guidance-btn">
+            <Link
+              to="/knowledge/iso-56001-explorer"
+              className="knowledge-iso-56002-btn knowledge-iso-56002-guidance-btn"
+            >
               Enter ISO 56001
             </Link>
           </div>

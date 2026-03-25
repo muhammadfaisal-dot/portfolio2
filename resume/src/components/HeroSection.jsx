@@ -216,7 +216,7 @@ export default function HeroSection() {
               Hi, I'm <span className="font-bold">Faisal</span>. I specialize in turning
             </h3>
             <Link
-              to="/knowledge/iso-56001"
+              to="/knowledge/iso-56001-explorer"
               className="hero-nowlive-link absolute -top-10 right-0 w-[14rem] md:w-[18rem] lg:w-[22rem] -translate-x-[2%] -translate-y-[20%] block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0092FD] focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg"
               aria-label="Now live: open The ISO 56001 Explorer"
             >
