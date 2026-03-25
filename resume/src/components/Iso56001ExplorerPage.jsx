@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ISO56001_EXPLORER_STARTER_DB } from '../data/iso56001ExplorerStarterDb.js'
+import { assetUrl } from '../lib/assetPath.js'
 
 const STORAGE_KEY = 'iso56001-explorer-progress-v1'
 
@@ -186,6 +187,11 @@ export default function Iso56001ExplorerPage() {
     <section className="iso56001-starter-page" aria-label="ISO 56001 Explorer">
       <div className="page">
         {/** Starter topbar intentionally omitted — site navbar remains the only navbar. */}
+        <img
+          className="iso56001-starter-tagline"
+          src={assetUrl('assets/img/tagline.svg')}
+          alt="Tagline"
+        />
 
         <section className="hero">
           <div className="glass hero-card">
